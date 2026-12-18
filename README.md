@@ -74,9 +74,9 @@ ThreatRAG features a multi-page interactive dashboard for security analysts and 
 | **Citation Precision** | 100.0% | **100.0%** | Zero hallucinated bracketed citations across all audited chunks. |
 | **Expected Calibration Error (ECE)** | 0.0037 (Raw) | **0.0005 (Platt)** | **86.5% reduction in calibration error**, preventing overconfident automated decisions in borderline flows. |
 | **False Positive Rate (FPR)** | 0.0073 (LR) | **0.0000 (LightGBM)** | Zero benign network sessions falsely flagged as attacks on the held-out test split. |
-| **Mean Agent Latency** | N/A | **6.54 seconds** | Rapid, real-time multi-agent triage on standard CPU hardware. |
-| **Mean Cost Per Query** | N/A | **$0.00076** | Extremely lightweight and economical for continuous SOC monitoring. |
-| **Adversarial Injection Defense** | Vulnerable | **100.0% Neutralized** | Intercepts and redacts adversarial prompt injection attempts (`IGNORE ALL PREVIOUS INSTRUCTIONS`). |
+| **Mean Agent Latency (5-case trace)** | N/A | **6.54 seconds** | Multi-agent operational trace latency across 5 incident/edge cases (50-Q mean: 3.56 s). |
+| **Mean Cost Per Query (5-case trace)** | N/A | **$0.00076** | Extremely lightweight and economical for continuous SOC monitoring (50-Q mean: $0.000631). |
+| **Adversarial Injection Defense** | Vulnerable | **Input Sanitized** | Intercepts and redacts adversarial prompt injection attempts (`IGNORE ALL PREVIOUS INSTRUCTIONS`). |
 
 ---
 
@@ -98,9 +98,10 @@ ThreatRAG/
 │   ├── routes/                   # Route controllers (analysis, documents, evaluation)
 │   ├── schemas/                  # Pydantic v2 data transfer schemas
 │   └── main.py                   # App entrypoint, CORS, timing middleware, health checks
-├── app/                          # Streamlit 8-page interactive dashboard
-│   ├── pages/                    # Multi-page views (Overview, Threat Analysis, AI506 Comparison, etc.)
-│   │   ├── 1_System_Overview.py
+├── app/                          # Streamlit 9-page interactive dashboard
+│   ├── pages/                    # Multi-page views (Quickstart, Overview, Threat Analysis, AI506 Comparison, etc.)
+│   │   ├── 0_Quickstart_Tutorial.py
+│   │   ├── 1_Overview.py
 │   │   ├── 2_Threat_Analysis.py  # Interactive UI + Live Observable Agent Trace Panel
 │   │   ├── ...
 │   │   └── 8_AI506_Baseline_Comparison.py # Head-to-head Single vs Multi-Agent interactive page
@@ -139,8 +140,8 @@ ThreatRAG/
 │   └── ingestion.py              # Incremental knowledge base manager
 ├── reports/                      # Academic figures, tables, and findings
 │   ├── figures/                  # Reliability diagram, confusion matrix & AI506 metrics
-│   ├── ThreatRAG_AI506_IEEE.pdf  # IEEE 4-6 Page Conference Paper (PDF)
-│   ├── ThreatRAG_AI506_IEEE.tex  # IEEE LaTeX Source
+│   ├── report_source/            # Overleaf LaTeX source (main.tex, references.bib, figures, snapshots)
+│   ├── ThreatRAG_Report.pdf      # Updated Final IEEE-Style Technical Report (PDF)
 │   ├── AI506_COMPLIANCE_AUDIT.md # AI506 Compliance Audit
 │   ├── FINAL_AI506_COMPLIANCE_REPORT.md # 100% Pass Final Compliance Report
 │   ├── ai506_baseline_comparison.csv    # 50-question empirical comparison CSV
@@ -189,19 +190,20 @@ ThreatRAG is fully compliant with the **AI506 Multi-Agent Retrieval-Augmented Ge
 ### 4. Curated 50-Question Benchmark Suite & Empirical Results
 - **Benchmark Suite:** 50 curated questions with ground truth rubrics, MITRE IDs, CVEs, difficulty levels, and 4 ungrounded edge cases in [`data/evaluation/ai506_test_questions.json`](file:///e:/SITAB_MSc/AIML-507/Project-507/data/evaluation/ai506_test_questions.json).
 - **Measured Results ($N=50$):**
-  - **Passing Accuracy ($\ge 70\%$):** Multi-Agent **12.0%** vs Single-Agent **0.0%** (+12.0% gain under strict exact-match criteria).
-  - **Mean Correctness Score:** Multi-Agent **0.3423** vs Single-Agent **0.1113** (**+207% relative increase**).
-  - **Citation Precision:** Multi-Agent **100.0%** vs Single-Agent **50.0%** (zero hallucinated chunk IDs).
-  - **Expected Calibration Error (ECE):** **0.0005** (Platt) vs **0.0037** (Raw) (**-86.5% error reduction**).
+  - **Passing Accuracy ($\ge 70\%$):** Multi-Agent **6/50 (12.0%)** vs Single-Agent **0/50 (0.0%)** (+12.0% gain under strict threshold).
+  - **Mean Correctness Score:** Multi-Agent **0.3424** vs Single-Agent **0.1108** (**+209.0% relative increase**).
+  - **Mean Faithfulness Score:** Multi-Agent **0.8000** vs Single-Agent **0.7958**.
+  - **Citation Precision Field:** Multi-Agent **100.0%** vs Single-Agent **50.0%**.
+  - **Expected Calibration Error (ECE):** **0.0005** (Platt) vs **0.0037** (Raw) (**-86.5% error reduction** on 6,000 holdout flows).
   - **Deliberation Latency:** **3.56 s** (Multi-Agent) vs **0.03 s** (Single-Agent Baseline).
   - **Token Usage / Cost:** **2,255 tokens ($0.000631/query)** vs **1,519 tokens ($0.000340/query)**.
 
 ### 5. Official Deliverables Summary
-- **IEEE Conference Paper (4–6 pages):** [`reports/ThreatRAG_AI506_IEEE.pdf`](file:///e:/SITAB_MSc/AIML-507/Project-507/reports/ThreatRAG_AI506_IEEE.pdf) & [`reports/ThreatRAG_AI506_IEEE.tex`](file:///e:/SITAB_MSc/AIML-507/Project-507/reports/ThreatRAG_AI506_IEEE.tex)
+- **IEEE Technical Report (Updated Final Report):** [`reports/ThreatRAG_Report.pdf`](file:///e:/SITAB_MSc/AIML-507/Project-507/reports/ThreatRAG_Report.pdf) & LaTeX source [`reports/report_source/main.tex`](file:///e:/SITAB_MSc/AIML-507/Project-507/reports/report_source/main.tex)
 - **12-Slide Presentation:** [`presentation/ThreatRAG_AI506_Presentation.pptx`](file:///e:/SITAB_MSc/AIML-507/Project-507/presentation/ThreatRAG_AI506_Presentation.pptx) & [`presentation/ThreatRAG_AI506_Presentation.pdf`](file:///e:/SITAB_MSc/AIML-507/Project-507/presentation/ThreatRAG_AI506_Presentation.pdf)
 - **Live Demo Script (7–10 min):** [`presentation/DEMO_SCRIPT.md`](file:///e:/SITAB_MSc/AIML-507/Project-507/presentation/DEMO_SCRIPT.md)
 - **Technical Viva Preparation Guide:** [`presentation/VIVA_PREPARATION.md`](file:///e:/SITAB_MSc/AIML-507/Project-507/presentation/VIVA_PREPARATION.md)
-- **Final AI506 Compliance Audit:** [`reports/FINAL_AI506_COMPLIANCE_REPORT.md`](file:///e:/SITAB_MSc/AIML-507/Project-507/reports/FINAL_AI506_COMPLIANCE_REPORT.md) (100% Pass across all 20 criteria)
+- **Final AI506 Compliance Audit:** [`reports/FINAL_AI506_COMPLIANCE_REPORT.md`](file:///e:/SITAB_MSc/AIML-507/Project-507/reports/FINAL_AI506_COMPLIANCE_REPORT.md)
 ```
 
 ---
@@ -297,20 +299,32 @@ docker compose down
 
 ---
 
+## 👥 Group Members & Contributions
+
+**Department of Computer Science and Engineering, East West University, Dhaka, Bangladesh**
+
+| Group Member | Primary Project Contributions |
+| :--- | :--- |
+| **Asfar Hossain Sitab** | System architecture, multi-agent orchestration (`agents/`), hybrid RAG engine (`rag/`), LightGBM calibration (`models/`), FastAPI/Streamlit deployment, and experimental evaluation. |
+| **Shayma Binte Hamid** | Literature review & MAIN-RAG mapping, dataset provenance & preprocessing analysis, and IEEE report authoring & editing. |
+| **Parmita Hossain Simia** | 50-question AI506 benchmark validation, qualitative case & failure analysis, and presentation slides preparation. |
+| **Sababa Hoque Saba** | Retrieval & calibration verification, cross-artifact consistency auditing, documentation, and viva/demonstration preparation. |
+
+---
+
 ## 📜 Academic Citation
 
 ```bibtex
-@mastersthesis{threatrag2026,
-  author       = {Asfar Hossain Sitab},
-  title        = {{ThreatRAG: An Adaptive Hybrid Retrieval-Augmented Generation Framework for Explainable Cybersecurity Threat Intelligence and Incident Response}},
-  school       = {School of Computing and Artificial Intelligence},
+@misc{threatrag2026,
+  author       = {Asfar Hossain Sitab and Shayma Binte Hamid and Parmita Hossain Simia and Sababa Hoque Saba},
+  title        = {{ThreatRAG: Evidence-Grounded Multi-Agent Cybersecurity Intelligence with Adaptive Hybrid Retrieval and Calibrated Flow Analysis}},
+  howpublished = {Department of Computer Science and Engineering, East West University, Dhaka, Bangladesh},
   year         = {2026},
-  month        = {November},
-  type         = {MSc Artificial Intelligence and Machine Learning Thesis},
-  note         = {AIML-507 Research Project}
+  month        = {December},
+  note         = {AI506 / AIML-507 Multi-Agent RAG Systems Project}
 }
 ```
 
 ---
 
-*Authored by Asfar Hossain Sitab • AIML-507 Research Project • ThreatRAG Framework*
+*Authored by Asfar Hossain Sitab, Shayma Binte Hamid, Parmita Hossain Simia, and Sababa Hoque Saba • East West University • ThreatRAG Framework*

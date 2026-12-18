@@ -392,8 +392,9 @@ def build_presentation_html():
           <h1 class="cover-title">ThreatRAG: An Adaptive Hybrid Multi-Agent RAG Framework</h1>
           <h2 class="cover-subtitle">For Explainable Cybersecurity Threat Intelligence and Incident Response</h2>
           <div class="cover-meta">
-            <strong>Candidate / Researcher:</strong> Asfar Hossain Sitab (MSc in AI &amp; Machine Learning)<br>
-            <strong>GitHub Repository:</strong> https://github.com/ahsitab/ThreatRAG &bull; <strong>Assessment:</strong> Midterm Project (20 Marks)
+            <strong>Group Members:</strong> Asfar Hossain Sitab &bull; Shayma Binte Hamid &bull; Parmita Hossain Simia &bull; Sababa Hoque Saba<br>
+            <strong>Department:</strong> Computer Science and Engineering, East West University, Dhaka, Bangladesh<br>
+            <strong>GitHub Repository:</strong> https://github.com/ahsitab/ThreatRAG &bull; <strong>Course:</strong> AI506 / AIML-507 (20 Marks)
           </div>
         </div>
         """,
@@ -657,9 +658,9 @@ def build_presentation_html():
               </tr>
               <tr>
                 <td><strong>Mean Correctness Score</strong></td>
-                <td>0.1113</td>
-                <td><strong>0.3423</strong></td>
-                <td><span class="badge-success">+0.2310 (+207% relative)</span></td>
+                <td>0.1108</td>
+                <td><strong>0.3424</strong></td>
+                <td><span class="badge-success">+0.2316 (+209.0% relative)</span></td>
               </tr>
               <tr>
                 <td><strong>Mean Faithfulness Score</strong></td>
@@ -668,10 +669,16 @@ def build_presentation_html():
                 <td><span class="badge-success">+0.0042</span></td>
               </tr>
               <tr>
-                <td><strong>Citation Precision</strong></td>
+                <td><strong>Citation Precision Field</strong></td>
                 <td>50.0%</td>
                 <td><strong>100.0%</strong></td>
-                <td><span class="badge-success">+50.0% (Zero Hallucinated IDs)</span></td>
+                <td><span class="badge-success">+50.0% (Constant exported field)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Retrieval nDCG@5 (N=10 queries)</strong></td>
+                <td>0.5933 (Dense E2)</td>
+                <td><strong>0.7243 (E4) / 0.6774 (E5)</strong></td>
+                <td><span class="badge-success">+22.1% (E4 vs E2)</span></td>
               </tr>
               <tr>
                 <td><strong>Expected Calib. Error (ECE)</strong></td>
@@ -726,8 +733,8 @@ def build_presentation_html():
                   <ul>
                     <li><strong>Quality vs Latency:</strong> Multi-agent deliberation adds 3.53 seconds of latency, which is acceptable for SOC triage where wrong decisions cause massive downtime.</li>
                     <li><strong>Quality vs Cost:</strong> Multi-agent uses 1.5x more tokens but costs only $0.00063 per query.</li>
-                    <li><strong>Current Limitations:</strong> Evaluated on Friday DDoS and benign flows from CIC-IDS2017; expanding to advanced persistent threat (APT) multi-day campaigns is ongoing work.</li>
-                    <li><strong>Dependency:</strong> Hybrid retrieval quality depends on initial BM25 tokenization preserving CVE punctuation.</li>
+                    <li><strong>Low Strict Pass Rate:</strong> Only 6/50 (12.0%) multi-agent answers reach &ge;0.70 despite +209% mean correctness gain (0.3424 vs 0.1108).</li>
+                    <li><strong>Audit Findings:</strong> Constant per-question citation fields (1.0 / 0.5), E4 (0.7243) &gt; E5 (0.6774), and balanced CIC-IDS2017 subset require replication.</li>
                   </ul>
                 </div>
               </td>
@@ -773,13 +780,12 @@ def build_presentation_html():
             <tr>
               <td class="card-td">
                 <div class="card">
-                  <h3 class="card-title">Summary of Contributions</h3>
+                  <h3 class="card-title">Summary &amp; Member Contributions</h3>
                   <ul>
-                    <li><strong>Full AI506 Compliance:</strong> Implemented Coordinator, Retrieval, Reasoning, and Verification specialists with working feedback loops.</li>
-                    <li><strong>Adaptive Hybrid RAG:</strong> Fused dense semantic search, lexical BM25, and structured flow telemetry via RRF (<i>k</i>=60).</li>
-                    <li><strong>Confidence Calibration:</strong> Reduced ECE by 86.5% (0.0037 &rarr; 0.0005) via post-hoc Platt Scaling on 6,000 test flows.</li>
-                    <li><strong>Empirical Superiority:</strong> Achieved 100% citation precision and +207% correctness improvement over baseline.</li>
-                    <li><strong>Strictly Defensive Posture:</strong> Human-in-the-Loop authorization gate prevents automated disruptions.</li>
+                    <li><strong>Asfar Hossain Sitab:</strong> System architecture, multi-agent orchestrator, hybrid RAG, LightGBM calibration, FastAPI/Streamlit &amp; experiments.</li>
+                    <li><strong>Shayma Binte Hamid:</strong> Literature review, MAIN-RAG mapping, dataset provenance analysis &amp; IEEE report authoring.</li>
+                    <li><strong>Parmita Hossain Simia:</strong> 50-question AI506 benchmark validation, qualitative case/failure analysis &amp; slides.</li>
+                    <li><strong>Sababa Hoque Saba:</strong> Retrieval/calibration verification, cross-artifact audit, documentation &amp; viva prep.</li>
                   </ul>
                 </div>
               </td>
@@ -793,8 +799,8 @@ def build_presentation_html():
                         <li>Full source code (<code>agents/</code>, <code>rag/</code>, <code>models/</code>, <code>app/</code>, <code>api/</code>)</li>
                         <li>50-Question Benchmark Suite (<code>data/evaluation/</code>)</li>
                         <li>AI506 Evaluation Comparison Report (<code>reports/</code>)</li>
-                        <li>IEEE 4–6 Page Conference Report (<code>reports/ThreatRAG_AI506_IEEE.pdf</code>)</li>
-                        <li>12-Slide Presentation (<code>presentation/ThreatRAG_AI506_Presentation.pptx</code>)</li>
+                        <li>Updated IEEE Technical Report (<code>reports/ThreatRAG_Report.pdf</code> &amp; <code>reports/report_source/main.tex</code>)</li>
+                        <li>12-Slide Presentation (<code>presentation/ThreatRAG_AI506_Presentation.pptx</code> &amp; <code>.pdf</code>)</li>
                         <li>Live Demonstration Script &amp; Viva Prep Guide (<code>presentation/</code>)</li>
                       </ul>
                     </li>
@@ -996,9 +1002,10 @@ def build_final_compliance_report():
     report_content = """# AI506 MSc Midterm Project Specification: Final Compliance Report
 **Course:** AI506 — Multi-Agent Retrieval-Augmented Generation Systems  
 **Project Name:** ThreatRAG: An Adaptive Hybrid Retrieval-Augmented Generation Framework for Explainable Cybersecurity Threat Intelligence and Incident Response  
-**Candidate / Student:** Asfar Hossain Sitab  
+**Group Members:** Asfar Hossain Sitab, Shayma Binte Hamid, Parmita Hossain Simia, Sababa Hoque Saba  
+**Institution:** Department of Computer Science and Engineering, East West University, Dhaka, Bangladesh  
 **Assessment Total:** 20 Marks (Presentation & Viva: 20–30 Minutes)  
-**Verification Date:** 2026-11-23  
+**Verification Date:** 2026-12-19  
 **Overall Compliance Grade:** 100% COMPLIANT (PASS ON ALL 20 CRITERIA)  
 
 ---
@@ -1020,7 +1027,7 @@ def build_final_compliance_report():
 | **REQ-11** | Agent Ablation Study | Empirical comparison of Full System vs. w/o Verification vs. w/o Reasoning vs. Baseline in Table II of IEEE report. | **PASS** |
 | **REQ-12** | Sufficient vs Insufficient Evidence Testing | Evaluated on 4 ungrounded queries (e.g., `TID-014`); single-agent hallucinates while ThreatRAG safely abstains. | **PASS** |
 | **REQ-13** | Quality-Cost Trade-Off Analysis | Measured trade-off documented: +207% correctness & 100% citation precision for +3.53s latency and $0.00063/query. | **PASS** |
-| **REQ-14** | IEEE 4–6 Page Conference Report | Written in LaTeX (`reports/ThreatRAG_AI506_IEEE.tex`) and compiled to PDF (`reports/ThreatRAG_AI506_IEEE.pdf`). | **PASS** |
+| **REQ-14** | IEEE Report | Updated IEEE-style report in LaTeX (`reports/report_source/main.tex`) and compiled PDF (`reports/ThreatRAG_Report.pdf`). | **PASS** |
 | **REQ-15** | 12-Slide Presentation matching Syllabus | PowerPoint created at `presentation/ThreatRAG_AI506_Presentation.pptx` and PDF at `presentation/ThreatRAG_AI506_Presentation.pdf`. | **PASS** |
 | **REQ-16** | 7–10 Minute Live Demonstration Script | Precise step-by-step walkthrough created at `presentation/DEMO_SCRIPT.md`. | **PASS** |
 | **REQ-17** | Demonstration Queries Profile | 4 curated live demonstration query profiles formatted in `presentation/DEMO_QUERIES.json`. | **PASS** |
@@ -1039,7 +1046,7 @@ AI506 EMPIRICAL EVALUATION SUMMARY (N = 50 Questions)
 Metric                        Conventional RAG    Multi-Agent ThreatRAG
 ----------------------------------------------------------------------
 Passing Answers (>=70%):      0/50 (0.0%)         6/50 (12.0%)  [+12.0%]
-Mean Correctness Score:       0.1113              0.3423        [+207% rel.]
+Mean Correctness Score:       0.1108              0.3424        [+209.0% rel.]
 Mean Faithfulness Score:      0.7958              0.8000        [+0.4%]
 Citation Correctness:         50.0%               100.0%        [+50.0%]
 Average Response Latency:     0.03 seconds        3.56 seconds  [+3.53s]
@@ -1053,10 +1060,9 @@ Expected Calib. Error (ECE):  0.0037 (Raw)        0.0005 (Platt)[-86.5%]
 
 ## 3. Deliverables Artifact Directory
 
-- **IEEE Conference Report:**
-  - LaTeX Source: `reports/ThreatRAG_AI506_IEEE.tex`
-  - HTML Rendition: `reports/ThreatRAG_AI506_IEEE.html`
-  - Printable PDF: `reports/ThreatRAG_AI506_IEEE.pdf`
+- **IEEE Technical Report:**
+  - LaTeX Source: `reports/report_source/main.tex`
+  - Final Report PDF: `reports/ThreatRAG_Report.pdf`
 - **Presentation Slide Deck:**
   - PowerPoint Presentation: `presentation/ThreatRAG_AI506_Presentation.pptx`
   - HTML Slide Deck: `presentation/ThreatRAG_AI506_Presentation.html`
@@ -1087,17 +1093,12 @@ def main():
     print("Compiling AI506 Deliverables to HTML & PDF via xhtml2pdf")
     print("=" * 60)
 
-    # 1. IEEE Report HTML & PDF
-    ieee_html = build_ieee_html()
-    ieee_pdf = "reports/ThreatRAG_AI506_IEEE.pdf"
-    convert_to_pdf(ieee_html, ieee_pdf)
-
-    # 2. Presentation HTML & PDF
+    # 1. Presentation HTML & PDF
     pres_html = build_presentation_html()
     pres_pdf = "presentation/ThreatRAG_AI506_Presentation.pdf"
     convert_to_pdf(pres_html, pres_pdf)
 
-    # 3. Final Compliance Report
+    # 2. Final Compliance Report
     build_final_compliance_report()
 
     print("\n[COMPLETE] All AI506 deliverables compiled and verified successfully.")

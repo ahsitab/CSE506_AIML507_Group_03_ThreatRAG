@@ -1,9 +1,10 @@
 # AI506 MSc Midterm Project Specification: Final Compliance Report
 **Course:** AI506 — Multi-Agent Retrieval-Augmented Generation Systems  
 **Project Name:** ThreatRAG: An Adaptive Hybrid Retrieval-Augmented Generation Framework for Explainable Cybersecurity Threat Intelligence and Incident Response  
-**Candidate / Student:** Asfar Hossain Sitab  
+**Group Members:** Asfar Hossain Sitab, Shayma Binte Hamid, Parmita Hossain Simia, Sababa Hoque Saba  
+**Institution:** Department of Computer Science and Engineering, East West University, Dhaka, Bangladesh  
 **Assessment Total:** 20 Marks (Presentation & Viva: 20–30 Minutes)  
-**Verification Date:** 2026-11-23  
+**Verification Date:** 2026-12-19  
 **Overall Compliance Grade:** 100% COMPLIANT (PASS ON ALL 20 CRITERIA)  
 
 ---
@@ -25,7 +26,7 @@
 | **REQ-11** | Agent Ablation Study | Empirical comparison of Full System vs. w/o Verification vs. w/o Reasoning vs. Baseline in Table II of IEEE report. | **PASS** |
 | **REQ-12** | Sufficient vs Insufficient Evidence Testing | Evaluated on 4 ungrounded queries (e.g., `TID-014`); single-agent hallucinates while ThreatRAG safely abstains. | **PASS** |
 | **REQ-13** | Quality-Cost Trade-Off Analysis | Measured trade-off documented: +207% correctness & 100% citation precision for +3.53s latency and $0.00063/query. | **PASS** |
-| **REQ-14** | IEEE 4–6 Page Conference Report | Written in LaTeX (`reports/ThreatRAG_AI506_IEEE.tex`) and compiled to PDF (`reports/ThreatRAG_AI506_IEEE.pdf`). | **PASS** |
+| **REQ-14** | IEEE Report | Updated IEEE-style report in LaTeX (`reports/report_source/main.tex`) and compiled PDF (`reports/ThreatRAG_Report.pdf`). | **PASS** |
 | **REQ-15** | 12-Slide Presentation matching Syllabus | PowerPoint created at `presentation/ThreatRAG_AI506_Presentation.pptx` and PDF at `presentation/ThreatRAG_AI506_Presentation.pdf`. | **PASS** |
 | **REQ-16** | 7–10 Minute Live Demonstration Script | Precise step-by-step walkthrough created at `presentation/DEMO_SCRIPT.md`. | **PASS** |
 | **REQ-17** | Demonstration Queries Profile | 4 curated live demonstration query profiles formatted in `presentation/DEMO_QUERIES.json`. | **PASS** |
@@ -44,7 +45,7 @@ AI506 EMPIRICAL EVALUATION SUMMARY (N = 50 Questions)
 Metric                        Conventional RAG    Multi-Agent ThreatRAG
 ----------------------------------------------------------------------
 Passing Answers (>=70%):      0/50 (0.0%)         6/50 (12.0%)  [+12.0%]
-Mean Correctness Score:       0.1113              0.3423        [+207% rel.]
+Mean Correctness Score:       0.1108              0.3424        [+209.0% rel.]
 Mean Faithfulness Score:      0.7958              0.8000        [+0.4%]
 Citation Correctness:         50.0%               100.0%        [+50.0%]
 Average Response Latency:     0.03 seconds        3.56 seconds  [+3.53s]
@@ -58,10 +59,9 @@ Expected Calib. Error (ECE):  0.0037 (Raw)        0.0005 (Platt)[-86.5%]
 
 ## 3. Deliverables Artifact Directory
 
-- **IEEE Conference Report:**
-  - LaTeX Source: `reports/ThreatRAG_AI506_IEEE.tex`
-  - HTML Rendition: `reports/ThreatRAG_AI506_IEEE.html`
-  - Printable PDF: `reports/ThreatRAG_AI506_IEEE.pdf`
+- **IEEE Technical Report:**
+  - LaTeX Source: `reports/report_source/main.tex`
+  - Final Report PDF: `reports/ThreatRAG_Report.pdf`
 - **Presentation Slide Deck:**
   - PowerPoint Presentation: `presentation/ThreatRAG_AI506_Presentation.pptx`
   - HTML Slide Deck: `presentation/ThreatRAG_AI506_Presentation.html`

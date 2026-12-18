@@ -1,0 +1,600 @@
+\documentclass[journal,twoside]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts,graphicx}
+\usepackage{booktabs,array,tabularx,multirow}
+\usepackage{microtype,url,cite,hyperref,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
+\usepackage{balance}
+\usepackage{placeins}
+\usepackage{dblfloatfix}
+\usepackage{float}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{9pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{10pt plus 2pt minus 2pt}
+\graphicspath{{figures/}}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue}
+\newcommand{\TR}{\textsc{ThreatRAG}}
+\begin{document}
+\title{ThreatRAG: Evidence-Grounded Multi-Agent Cybersecurity Intelligence with Adaptive Hybrid Retrieval and Calibrated Flow Analysis---A Reproducibility-Oriented Study}
+\author{Asfar Hossain Sitab\\Shayma Binte Hamid\\Parmita Hossain Simia
+\\Sababa Hoque Saba 
+\\Department of Computer Science and Engineering, East West University, Dhaka, Bangladesh\\\texttt{https://github.com/ahsitab/ThreatRAG}%
+\thanks{Research manuscript revised on 23 November 2026 using the author's project documents, saved Jupyter notebook, six exported result tables, base-paper PDF, and two user-provided website screenshots. Numerical findings were audited from the supplied artifacts rather than independently re-executed against the deployed system.}}
+\maketitle
+
+\begin{abstract}
+Cybersecurity investigations require analysts to connect network activity with threat intelligence, vulnerability records, and historical incidents. Even though, classifiers can identify suspicious traffic, they cannot fully explain it, and language models may generate unsupported claims. This paper presents ThreatRAG, an experimental analyst-assistance prototype combining retrieval-augmented generation (RAG), specialist agents, and machine-learning-based network-flow analysis. Inspired by MAIN-RAG, ThreatRAG separates answer generation, evidence assessment, and final claim while adapting these ideas to cybersecurity instead of only reproducing the original scoring mechanism. There are total 1,074 indexed chunks, 718 MITRE ATT\&CK techniques, and 1,790 CISA KEV entries documented corpus. In a ten-query retrieval benchmark, reranked retrieval achieves an nDCG@5 of 0.7243, compared with 0.5933 for dense retrieval and 0.6774 for the adaptive configuration. A separate 50-question evaluation reports mean correctness of 0.3424 for the multi-agent system versus 0.1108 for conventional RAG, although only 6 answers reach the 0.70 threshold. Conflicting flow-classification and calibration results are also present in the supplied artifacts. Accordingly, this study reports these inconsistencies and presents ThreatRAG as a reproducibility-oriented prototype, not a production-ready system or a fully correct method of threat attribution.
+\end{abstract}
+
+\begin{IEEEkeywords}
+cyber threat intelligence, retrieval-augmented generation, multi-agent systems, hybrid retrieval, evidence verification, MITRE ATT\&CK, network-flow classification, calibration
+\end{IEEEkeywords}
+
+\section{Introduction}
+Cybersecurity investigations require analysts to connect network activity with threat intelligence, vulnerability records, and historical incidents. However, these sources differ in structure and terminology, making it difficult to relate observed traffic to known threats. A machine-learning classifier can flag suspicious activity but cannot fully explain its significance, while a generative model may produce convincing explanations that are not supported by the available evidence.
+
+Retrieval-Augmented Generation (RAG) addresses this limitation by grounding responses in external knowledge. However, dense semantic search may overlook exact identifiers such as CVE numbers and MITRE ATT\&CK technique codes, while lexical search may miss semantically related descriptions. Moreover, retrieving relevant documents does not guarantee that generated claims are evidence-supported. MAIN-RAG provides the multi-agent evidence-filtering foundation for this study through its separation of candidate answer generation, evidence assessment, and final synthesis \cite{mainrag}. ThreatRAG adapts this general approach to cybersecurity without reproducing MAIN-RAG's original scoring mechanism.
+
+This paper presents ThreatRAG (\TR), an experimental analyst-assistance platform available at \url{https://threatraga507.streamlit.app/}, with its source repository at \url{https://github.com/ahsitab/ThreatRAG}. It combines a knowledge base, hybrid retrieval, machine-learning-based network-flow analysis, and four specialist roles: Coordinator, Retrieval Specialist, Security Reasoning Specialist, and Evidence Verification Specialist. Its main tasks are to (T1) classify network-flow or incident input, (T2) retrieve similar incidents, (T3) generate evidence-supported explanations, and (T4) suggest defensive investigation priorities for human review. All recommendations remain advisory; the system does not autonomously execute operational actions.
+
+The evaluation covers retrieval effectiveness, answer quality, flow-classification reliability, and operational performance. It uses the research report, application outputs, exported evaluation results, and saved notebook executions. As these artifacts contain some conflicting numerical results, reported findings are distinguished from independently verified outcomes.
+
+\subsection{Research Objectives}
+
+This study evaluates ThreatRAG through four objectives:
+
+\begin{enumerate}
+    \item Assess whether hybrid retrieval improves ranking quality compared with dense-only retrieval.
+    \item Compare the answer correctness and evidence support of the multi-agent system with conventional RAG.
+    \item Examine network-flow classification performance and the reliability of predicted probabilities after calibration.
+    \item Evaluate the operational cost of the multi-agent workflow in terms of execution latency and estimated token cost.
+\end{enumerate}
+
+\section{Foundation and Related Work}
+
+\subsection{Base Paper: MAIN-RAG and the Scope of Adaptation}
+
+Chang \emph{et al.}'s MAIN-RAG (Multi-Agent Filtering Retrieval-Augmented Generation) \cite{mainrag} is the central methodological foundation of this study. It proposes a training-free, three-agent framework for filtering irrelevant documents in RAG systems. The \emph{Predictor} generates a candidate answer for each retrieved document, forming a document--query--answer (Doc-Q-A) triple. The \emph{Judge} evaluates document relevance and answer support using the difference between the log probabilities of the ``Yes'' and ``No'' tokens. The \emph{Final-Predictor} then generates an answer from the filtered and reordered passages.
+
+MAIN-RAG also introduces an adaptive judge bar, $\tau_q$, which sets a query-specific filtering threshold based on the distribution of relevance scores. Evaluations on four general-purpose QA benchmarks report a 2--11\% accuracy improvement over traditional RAG approaches. The study also finds that ordering documents by descending relevance scores generally improves answer performance.
+
+ThreatRAG adopts MAIN-RAG's principle of assessing evidence before final answer generation but adapts it to cybersecurity through hybrid retrieval, network-flow classification, and specialist evidence verification. It does not reproduce the original token-log-probability scoring or adaptive judge-bar mechanism. Instead, its verification and bounded re-retrieval process represents an application-specific adaptation, not a direct replication. MAIN-RAG's reported results are therefore not treated as cybersecurity evaluation results.
+
+\subsection{Twenty Additional DOI-Linked Research Studies}
+
+The selected studies in Table~\ref{tab:literature} cover retrieval architectures, evidence evaluation, multi-agent reasoning, and cybersecurity datasets. They provide methodological and application context rather than experimental baselines reproduced in this work. The bibliography includes DOI information for all 21 scholarly studies, while authoritative MITRE and CISA resources and the project repository are cited separately as non-scholarly sources.
+
+\begin{table*}[!tp]
+\caption{Consolidated literature synthesis: MAIN-RAG as the base paper and 20 related peer-reviewed studies.}
+\label{tab:literature}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.84}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{.185\textwidth}|p{.34\textwidth}|p{.39\textwidth}|}
+\toprule
+Study & Central contribution & Relevance to ThreatRAG and research limitation\\ \midrule
+MAIN-RAG (Chang et al., 2025) \cite{mainrag} & Three-agent document scoring and adaptive filtering without fine-tuning. & Base motivation; exact judge-bar mechanism not replicated.\\
+MASS-RAG (Xiao et al., 2026) \cite{massrag} & Specialized evidence extraction, summarization, reasoning, and synthesis. & Explains separation of evidence views; general rather than security-specific tasks.\\
+TechniqueRAG (Lekssays et al., 2025) \cite{techniquerag} & Retrieval-supported ATT\&CK technique labeling from threat-intelligence prose. & Closest domain study; narrower than end-to-end incident response.\\
+DPR (Karpukhin et al., 2020) \cite{dpr} & Learned dense passage retrieval. & Semantic-retrieval foundation; exact technical tokens may be missed.\\
+Sentence-BERT (Reimers and Gurevych, 2019) \cite{sbert} & Efficient sentence embeddings for similarity search. & Embedding background; not automatically calibrated for security evidence.\\
+RRF (Cormack et al., 2009) \cite{rrf} & Rank fusion from independent retrieval lists. & Justifies combining heterogeneous rankings; no evidence verifier.\\
+HyDE (Gao et al., 2023) \cite{hyde} & Hypothetical-document representations for zero-shot retrieval. & Potential retrieval extension; pseudo-documents can introduce noise.\\
+Active RAG (Jiang et al., 2023) \cite{activerag} & Repeated retrieval based on evolving generation context. & Motivation for retrieval feedback; added overhead.\\
+Adaptive-RAG (Jeong et al., 2024) \cite{adaptiverag} & Complexity-sensitive retrieval strategy selection. & Adaptive routing inspiration; no measured transfer to this dataset.\\
+RAGAs (Es et al., 2024) \cite{ragas} & Automated RAG quality metrics. & Evaluation inspiration; automatic faithfulness requires human spot checking.\\
+ARES (Saad-Falcon et al., 2024) \cite{ares} & Automated RAG evaluation with judge-based estimation. & An evaluation alternative; reliability depends on annotation quality.\\
+ALCE (Gao et al., 2023) \cite{alce} & Evaluates long-form answers and their supporting citations. & Citation quality should be checked per claim, not via bracket presence.\\
+Lost in the Middle (Liu et al., 2024) \cite{lostmiddle} & Analyzes long-context evidence-position sensitivity. & Motivates ordering/reranking; not a security-specific system.\\
+M3-Embedding (Chen et al., 2024) \cite{m3embed} & Dense/sparse/multi-vector embeddings. & Alternative retrieval architecture, not the deployed embedding.\\
+M-RAG (Wang et al., 2024) \cite{mrag} & Multi-partition retrieval with multi-agent learning. & Agent specialization precedent, but more training-intensive.\\
+CIC-IDS2017 (Sharafaldin et al., 2018) \cite{cicpaper} & Public network-flow intrusion dataset design. & Supplies flow benchmark; environment artifacts can inflate performance.\\
+UNSW-NB15 (Moustafa and Slay, 2015) \cite{unswpaper} & Another labeled IDS evaluation dataset. & Candidate out-of-domain test; not evaluated in supplied artifacts.\\
+RAG robustness benchmark (Chen et al., 2024) \cite{ragbench} & Tests RAG model behavior under evidence variations. & Supports noisy-evidence analysis; external benchmark conditions differ.\\
+MS-RAG (You et al., 2025) \cite{msrag} & Multi-semantic retrieval and reranking. & Relevant hybrid retrieval precedent, not implemented as published.\\
+Evidence Tree Search (Sun et al., 2025) \cite{evtree} & Structured evidence exploration during RAG. & Multi-step evidence searching; runtime overhead unmeasured here.\\
+Data-centric agentic RAG survey (Deng et al., 2026) \cite{datasurvey} & Taxonomy of agentic-RAG evidence and data challenges. & Helps frame validity and evaluation; survey rather than baseline.\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:literature} summarizes the methodological contributions and limitations of the reviewed studies. MAIN-RAG establishes the evidence-filtering foundation, while TechniqueRAG and the intrusion-detection datasets provide cybersecurity-specific context. The remaining studies inform retrieval design, agent coordination, and evaluation.
+
+Together, these studies highlight the need to evaluate retrieval relevance, evidence support, classification calibration, abstention, and operational cost. These dimensions motivate the evaluation of ThreatRAG.
+
+\section{System Design and Methodology}
+
+\subsection{System Inputs, Tasks, and Outputs}
+
+ThreatRAG (\TR) accepts natural-language cybersecurity questions, incident descriptions, compatible structured network-flow features, and documents uploaded to its knowledge base. Based on the input, the system coordinates retrieval, classification, and evidence analysis to support four main tasks:
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/ThreatRAG_Workflow_Enhanced.drawio.png}
+\caption{Workflow of the paper.}
+\label{fig:Workflow}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Network-flow analysis:} analyze compatible network-flow features using the trained classifier and use its prediction as supporting evidence.
+    \item \textbf{Similar-incident search:} retrieve historical incident descriptions and compare their reported indicators and characteristics.
+    \item \textbf{Evidence-grounded explanation:} connect threat interpretations with retrieved passages, vulnerability records, and relevant ATT\&CK techniques.
+    \item \textbf{Investigation guidance:} provide defensive investigation and monitoring suggestions for analyst review.
+\end{itemize}
+
+The system distinguishes observed information, classifier predictions, and generated hypotheses. A suspicious-flow prediction alone does not establish a specific attack technique or threat actor. When retrieved evidence is insufficient, the system should communicate uncertainty or abstain rather than produce an unsupported attribution. All defensive recommendations remain advisory and require human review.
+
+\subsection{Knowledge Sources and Corpus Preparation}
+
+The documented knowledge base combines MITRE ATT\&CK\cite{mitre} Enterprise v14.1 STIX data, the CISA Known Exploited Vulnerabilities (KEV)\cite{kev} catalog, curated historical incident reports, and supplementary threat-intelligence documents. The project materials report 718 ATT\&CK technique entries, 1,790 KEV entries, and 1,074 indexed text chunks. These represent different data units: source records are not equivalent to the final chunks used for retrieval.
+
+The documented preparation workflow includes document ingestion, normalization, metadata extraction, text chunking, and indexing. ChromaDB is used for dense vector retrieval, while a BM25 index supports lexical search. The indexed corpus allows retrieved passages to retain their source context and associated metadata. For reproducibility, source versions, URLs, timestamps, chunk identifiers, and indexing configurations should be preserved alongside the corpus.
+
+\begin{table}[H]
+\caption{Documented Knowledge Sources}
+\label{tab:knowledge}
+\centering
+\footnotesize
+\begin{tabular}{p{0.61\columnwidth}r}
+\toprule
+\textbf{Knowledge source} & \textbf{Count}\\
+\midrule
+MITRE ATT\&CK techniques & 718\\
+CISA KEV entries & 1,790\\
+Indexed knowledge chunks & 1,074\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figures~\ref{fig:eda1} and \ref{fig:eda2} are descriptive EDA, not evidence that every corresponding source is incorporated into each retrieval result.
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{eda_mitre_kev.png}
+\caption{Recorded EDA: counts and categories of ATT\&CK Enterprise techniques and CISA KEV catalog entries}
+\label{fig:eda1}
+\end{figure}
+
+Figure~\ref{fig:eda1} provides descriptive coverage of ATT\&CK and KEV source material used in operation. Differences between source-type counts are expected; the figure describes the collected evidence inventory rather than an estimate of real-world attack prevalence.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{eda_knowledge_chunks.png}
+\caption{Recorded EDA: indexed corpus composition and knowledge-chunk text characteristics}
+\label{fig:eda2}
+\end{figure}
+
+Figure~\ref{fig:eda2} connects the retrieved-document analysis to the actual chunked corpus. Since retrieval quality depends on the units indexed, the distribution of chunk lengths and source classes should be inspected alongside the technique and CVE totals.
+
+
+\subsection{Logical Agent Roles and Coordination}
+
+ThreatRAG organizes its workflow around four logical specialist roles. Each role has a distinct responsibility, allowing the system to separate request planning, evidence collection, security interpretation, and verification.
+
+\begin{itemize}
+    \item \textbf{Coordinator:} interprets the user request, identifies the required task, plans the workflow, and routes the request to the relevant components.
+    
+    \item \textbf{Retrieval Specialist:} searches the knowledge base using dense, lexical, and structured retrieval methods and returns candidate passages with their associated metadata.
+    
+    \item \textbf{Security Reasoning Specialist:} combines retrieved threat intelligence with available network-flow classification results to develop a contextual threat explanation.
+    
+    \item \textbf{Evidence Verification Specialist:} checks whether the generated explanation is supported by the retrieved evidence, identifies unsupported claims, and can request additional retrieval when necessary.
+\end{itemize}
+
+These roles describe the logical responsibilities documented in the project. They should not be interpreted as evidence that four independent models execute for every request. The actual execution path may depend on the selected task and available inputs.
+
+\begin{table}[H]
+\caption{Logical Agent Responsibilities}
+\label{tab:agents}
+\centering
+\scriptsize
+\begin{tabular}{p{0.27\columnwidth}p{0.64\columnwidth}}
+\toprule
+\textbf{Agent} & \textbf{Primary responsibility}\\
+\midrule
+Coordinator & Request interpretation, planning, and task routing\\
+Retrieval Specialist & Knowledge search and evidence collection\\
+Security Reasoning Specialist & Flow interpretation and threat explanation\\
+Evidence Verification Specialist & Evidence checking, feedback, and abstention\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Hybrid Retrieval and Reranking}
+
+ThreatRAG combines dense semantic retrieval, BM25 lexical retrieval, and structured matching to retrieve cybersecurity evidence. These methods address different aspects of technical queries.
+
+\textbf{Dense retrieval:} The documented implementation uses \texttt{all-MiniLM-L6-v2} to generate 384-dimensional text embeddings. The embeddings are stored and searched through ChromaDB, allowing passages with related meanings to be retrieved even when their wording differs from the query.
+
+\textbf{Lexical retrieval:} BM25Okapi is used to identify passages containing important query terms. This is particularly useful for exact technical identifiers, including CVE numbers, ATT\&CK technique codes, and other security-specific terms.
+
+\textbf{Structured matching:} Where compatible telemetry or technical fields are available, structured matching helps identify relevant records using attributes such as protocol, port, and traffic characteristics.
+
+The ranked results from these retrieval channels are combined using Reciprocal Rank Fusion (RRF). The documented configuration uses $k=60$. The fusion score for a candidate document $d$ and query $q$ is expressed as
+
+\begin{equation}
+S_{\mathrm{RRF}}(d\mid q)
+=
+\sum_{m=1}^{M}
+\frac{w_m(q)}{k+r_m(d,q)},
+\qquad k=60,
+\label{eq:rrf}
+\end{equation}
+
+where $M$ is the number of retrieval channels, $r_m(d,q)$ is the rank of document $d$ in channel $m$, and $w_m(q)$ represents its retrieval weight.
+
+After fusion, the candidate passages are refined using the documented \texttt{ms-marco-MiniLM-L-6-v2} cross-encoder reranker. Unlike independent embedding similarity, the cross-encoder evaluates the query and candidate passage together to produce a more focused ranking. The reranked passages are then supplied as context for downstream reasoning. Reranking improves candidate ordering but does not, by itself, establish whether a generated claim is factually supported.
+
+\subsection{Agent Handoffs and Evidence Verification}
+
+The logical workflow begins when the Coordinator interprets the input and selects the relevant task. The Retrieval Specialist collects candidate evidence, while the Security Reasoning Specialist combines the retrieved information with available flow-analysis results to form a provisional explanation. The Evidence Verification Specialist then checks the explanation against the retrieved passages.
+
+When the available evidence does not support a claim, the workflow can request additional retrieval within a bounded retry process. If sufficient support remains unavailable, the system should qualify its response or communicate that the evidence is insufficient. This prevents the generation process from treating semantic similarity or the presence of a citation as proof of factual support.
+
+For evaluating evidence grounding, supported-claim precision can be defined as
+
+\begin{equation}
+\small
+P_{\mathrm{support}} =
+\frac{\text{Number of cited factual claims supported by evidence}}
+{\text{Number of factual claims with citations}}.
+\label{eq:support}
+\end{equation}
+
+This definition requires claim-level assessment. The citation-related fields in the exported evaluation records do not independently establish that such a human-validated entailment test was performed.
+
+\subsection{Network-Flow Dataset and Preprocessing}
+
+The network-flow component is based on a balanced subset derived from CIC-IDS2017. The documented sample contains 30,000 records, comprising 15,000 benign and 15,000 attack-labeled flows. The records are divided into training, validation, and test partitions using an 80:10:10 split.
+
+The notebook describes preprocessing and exploratory data analysis before model training. The final feature representation contains 78 standardized network-flow features. The dataset is used to train and compare three supervised classifiers: Logistic Regression, Random Forest, and LightGBM. The held-out test partition contains 6,000 flow records.
+
+\begin{table}[H]
+\caption{Network-Flow Dataset and Experimental Split}
+\label{tab:flowdata}
+\centering
+\footnotesize
+\begin{tabular}{p{0.60\columnwidth}r}
+\toprule
+\textbf{Dataset characteristic} & \textbf{Value}\\
+\midrule
+Total flow records & 30,000\\
+Benign records & 15,000\\
+Attack-labeled records & 15,000\\
+Input features & 78\\
+Training records & 18,000\\
+Validation records & 6,000\\
+Test records & 6,000\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure*}[!t]
+\centering\includegraphics[width=.75\textwidth]{eda_flow_features.png}
+\caption{Recorded CIC-IDS2017-derived feature EDA: traffic characteristics for benign versus attack-labeled flows}
+\label{fig:floweda}
+\end{figure*}
+\begin{figure*}[!t]
+\centering\includegraphics[width=.69\textwidth]{eda_correlations.png}
+\caption{Recorded feature-correlation analysis}
+\label{fig:corr}
+\end{figure*}
+
+Figures~\ref{fig:floweda} and \ref{fig:corr} present the original traffic-feature distributions and correlations. Strong separability of a balanced capture subset does not establish generalization to current enterprise traffic, novel attacks, or naturally imbalanced operational prevalence.
+
+Figure~\ref{fig:floweda} shows that several flow features differ sharply between the balanced attack and benign classes in this subset. Those visual separations motivate lightweight classification but can also reveal capture-specific artifacts; the distributions should be rechecked on an independent capture before deployment claims.
+
+
+
+Figure~\ref{fig:corr} reveals correlations among selected telemetry fields. Highly correlated predictors may lead to optimistic in-distribution performance or unstable feature attribution, motivating group-aware splitting and an external-network validation set.
+
+
+The exploratory analysis examines traffic distributions, feature characteristics, and correlations between selected variables. Although the balanced subset supports controlled classifier comparisons, its results do not necessarily represent naturally imbalanced enterprise traffic or previously unseen network environments.
+
+\subsection{Classification Models and Probability Calibration}
+
+Three supervised learning models are considered for network-flow classification:
+
+\begin{itemize}
+    \item \textbf{Logistic Regression:} a linear classification baseline that estimates class probabilities from a weighted combination of input features.
+    \item \textbf{Random Forest:} an ensemble of decision trees that captures nonlinear relationships and interactions among network-flow features.
+    \item \textbf{LightGBM:} a gradient-boosted decision-tree model used as the principal classifier in the documented evaluation.
+\end{itemize}
+
+The experiments examine classification performance using metrics such as accuracy, precision, recall, F1-score, and false-positive rate. Since a classifier's predicted probability may not accurately reflect the likelihood of an event, the project also investigates post-hoc probability calibration.
+
+The documented calibration methods include Platt scaling and isotonic regression. Platt scaling fits a sigmoid transformation to model scores, whereas isotonic regression learns a non-parametric monotonic mapping. Calibration quality is examined using Expected Calibration Error (ECE) and the Brier score. ECE is defined as
+
+\begin{equation}
+\mathrm{ECE}
+=
+\sum_{b=1}^{B}
+\frac{|\mathcal{B}_b|}{N}
+\left|
+\mathrm{acc}(\mathcal{B}_b)
+-
+\mathrm{conf}(\mathcal{B}_b)
+\right|,
+\label{eq:ece}
+\end{equation}
+
+where $B$ is the number of confidence bins, $\mathcal{B}_b$ is the set of predictions in bin $b$, and $N$ is the total number of predictions. The Brier score measures the mean squared difference between predicted probabilities and actual binary outcomes.
+
+Calibration is important because the flow-analysis output may be used as supporting evidence by the Security Reasoning Specialist. However, a low ECE alone does not establish strong classification performance or reliable predictions under different traffic conditions.
+
+
+\subsection{Experimental Evaluation Protocols}
+
+ThreatRAG is evaluated through three main streams, each examining a different aspect of the system. These streams use separate datasets and evaluation procedures and are therefore reported independently.
+
+\subsubsection{Retrieval Evaluation}
+
+The retrieval benchmark (Stream A) uses ten cybersecurity queries with relevance labels to compare four retrieval configurations (E2--E5). The configurations examine dense retrieval, the contribution of additional retrieval signals, reranking, and adaptive retrieval. Performance is assessed using Recall@5, Precision@5, and nDCG@5 to evaluate the retrieval and ranking of relevant cybersecurity passages.
+
+\subsubsection{Question--Answer Evaluation}
+
+The question--answer benchmark (Stream C) uses 50 cybersecurity questions to compare conventional single-agent RAG with the multi-agent configuration. Evaluation considers answer correctness, citation-related measurements, and the number of answers reaching the specified correctness threshold. Citation presence is treated as an evidence-reference measure rather than proof that every factual claim is supported by its cited passage.
+
+\subsubsection{Operational Performance Evaluation}
+
+Operational performance (Stream D) is examined using five recorded agent-call examples, including valid incident cases, a prompt-injection test, and an insufficient-evidence input. The evaluation records execution latency, token usage, and estimated API cost. These observations provide an initial assessment of workflow overhead; however, the small sample does not support general production-performance conclusions.
+
+\section{Experimental Results}
+
+\subsection{Retrieval Ablation and Ranking Effectiveness}
+
+Table~\ref{tab:ret} summarizes the four retrieval configurations evaluated on ten cybersecurity queries. All configurations achieve Recall@5 of 1.00, indicating that this metric does not distinguish their performance on the selected queries. However, nDCG@5 improves from 0.5933 for dense-only retrieval (E2) to 0.7243 for hybrid retrieval with cross-encoder reranking (E4), representing a relative improvement of approximately 22.1\%. The adaptive configuration (E5) achieves 0.6774, remaining above E2 but below E4.
+
+\begin{table}[H]
+\caption{Retrieval-ranking effectiveness across four configurations ($N=10$ queries).}
+\label{tab:ret}
+\centering
+\footnotesize
+\begin{tabular}{p{.53\columnwidth}rrr}
+\toprule
+Configuration & R@5 & P@5 & nDCG@5\\
+\midrule
+E2 Dense-only & 1.00 & .30 & .5933\\
+E3 Dense + BM25 & 1.00 & .34 & .6484\\
+E4 Hybrid + cross-encoder & 1.00 & .42 & .7243\\
+E5 Adaptive hybrid & 1.00 & .38 & .6774\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+E4 therefore provides the strongest ranking performance in this benchmark. The difference between E4 and E5 indicates that the adaptive configuration does not outperform the reranked setting on these queries. The small benchmark and ceiling Recall@5 limit conclusions about performance on broader query distributions.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{retrieval_ranking.png}
+\caption{Retrieval-ranking comparison across dense, hybrid, reranked, and adaptive settings ($N=10$).}
+\label{fig:ndcg}
+\end{figure}
+\FloatBarrier
+
+\subsection{Flow Models and Probability Calibration (RQ3)}
+
+Table~\ref{tab:clf} presents the latest exported classification results for three model families under raw, Platt, and isotonic probability calibration. In this experiment, LightGBM achieves the highest reported accuracy and macro F1 under both calibration methods. Its Platt-calibrated configuration reports an accuracy of 0.9998, macro F1 of 0.9998, and ECE of 0.0005. Isotonic calibration reports a slightly lower ECE of 0.0003, so Platt scaling cannot be considered the best calibration method across all reported metrics.
+
+\begin{table}[H]
+\caption{Classification results for three model families and three calibration strategies (reported holdout $N=6{,}000$).}
+\label{tab:clf}
+\renewcommand{\arraystretch}{0.84}
+\setlength{\tabcolsep}{1pt}
+\centering
+\scriptsize
+\begin{tabular}{llrrrrrrr}
+\toprule
+Model & Calibration & Accuracy & Precision & Recall & Macro F1 & FPR & ECE & Brier\\
+\midrule
+Logistic Regression & Raw & .9925 & .9859 & .9993 & .9926 & .0143 & .0091 & .0049\\
+Logistic Regression & Platt & .9928 & .9865 & .9993 & .9929 & .0143 & .0093 & .0048\\
+Logistic Regression & Isotonic & .9982 & .9970 & .9993 & .9982 & .0143 & .0010 & .0019\\
+Random Forest & Raw & .9992 & 1.0000 & .9983 & .9992 & .0000 & .0011 & .0006\\
+Random Forest & Platt & .9992 & .9997 & .9987 & .9992 & .0000 & .0010 & .0006\\
+Random Forest & Isotonic & .9993 & .9997 & .9990 & .9993 & .0000 & .0007 & .0005\\
+LightGBM & Raw & .9997 & 1.0000 & .9993 & .9997 & .0000 & .0037 & .0003\\
+LightGBM & Platt & .9998 & 1.0000 & .9997 & .9998 & .0000 & .0005 & .0002\\
+LightGBM & Isotonic & .9998 & 1.0000 & .9997 & .9998 & .0000 & .0003 & .0002\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The latest export shows a reduction in LightGBM's ECE from 0.0037 before calibration to 0.0005 with Platt scaling and 0.0003 with isotonic calibration. However, an earlier saved execution reports substantially different LightGBM results: 50\% accuracy, benign-only predictions, and raw ECE of approximately 0.4992. These results are inconsistent and should not be combined or treated as measurements from the same run. The model artifacts, feature ordering, preprocessing, label mapping, and test-set identity require verification before stronger classification claims can be made.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{classification_calibration.png}
+\caption{Expected Calibration Error under raw, Platt, and isotonic confidence calibration.}
+\label{fig:ece}
+\end{figure}
+\FloatBarrier
+
+The calibration results indicate improved agreement between predicted confidence and observed frequencies within the later experiment. However, low ECE alone does not establish reliable detection of unseen threats or generalization to operational network traffic.
+
+\subsection{Conventional RAG Versus Multi-Agent RAG (RQ2 and RQ4)}
+
+Table~\ref{tab:rag} compares conventional single-agent RAG and the multi-agent configuration using 50 cybersecurity questions. Mean correctness increases from 0.1108 to 0.3424, corresponding to an absolute improvement of 0.2316 and a relative increase of approximately 209.0\% over the baseline. Nevertheless, only 6 of the 50 multi-agent answers reach the specified correctness threshold of 0.70, compared with none for conventional RAG. Mean faithfulness remains similar across the two configurations.
+
+\begin{table}[H]
+\caption{Recomputed 50-question head-to-head results from the question-level evaluation.}
+\label{tab:rag}
+\centering
+\footnotesize
+\begin{tabular}{p{.54\columnwidth}rr}
+\toprule
+Measure & Single-agent & Multi-agent\\
+\midrule
+Passing answers ($\geq 0.70$) & 0/50 & 6/50\\
+Mean correctness (0--1) & .1108 & .3424\\
+Mean faithfulness (0--1) & .7958 & .8000\\
+Mean citation-precision field & .5000 & 1.0000\\
+Mean latency (seconds) & .0281 & 3.5594\\
+Feedback triggered (questions) & -- & 39/50\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The results indicate higher recorded correctness scores for the multi-agent configuration, although most responses remain below the selected passing threshold. The citation-precision values require cautious interpretation: the question-level records contain constant entries for each configuration, and these values do not establish that every factual claim is supported by its cited passage.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{task_correctness.png}
+\caption{Mean correctness across the four cybersecurity question categories ($N=50$).}
+\label{fig:task}
+\end{figure}
+\FloatBarrier
+
+Figure~\ref{fig:task} presents the correctness results across the four question categories. These category-level averages should be interpreted alongside the answer-level pass counts, as the overall improvement does not indicate uniformly correct responses.
+
+The question-level records report mean latency of 0.0281 seconds for conventional RAG and 3.5594 seconds for the multi-agent configuration. The conventional RAG value is unusually short for a complete LLM generation call, and the available records do not establish whether both configurations used equivalent timing boundaries or included network waiting time. A separate project summary reports mean token usage of 1,519 and 2,255, respectively, with estimated costs of US\$0.000340 and US\$0.000631 per query. These token and cost values are not available in the question-level records for independent recalculation.
+
+\subsection{Generation Verification and Component Ablation}
+
+The separate generation-quality experiment reports identical results for E2--E5: faithfulness of 0.7333, citation precision of 1.00, unsupported-claim rate of 0.2667, and grounding-pass rate of 0.00. The direct-generation condition (E1), which does not use retrieval, reports zero faithfulness and a citation-precision score of 1.00. These results raise a scoring-validity concern because the citation metric assigns full credit even when no retrieved evidence is available.
+
+\begin{table}[H]
+\caption{Generation-quality measurements across retrieval settings.}
+\label{tab:gen}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{.40\columnwidth}rrrr}
+\toprule
+Setting & Faith. & Citation & Unsup. & Ground\\
+\midrule
+E1 No retrieval & .0000 & 1.00 & 1.0000 & .00\\
+E2 Dense RAG & .7333 & 1.00 & .2667 & .00\\
+E3 Dense + BM25 & .7333 & 1.00 & .2667 & .00\\
+E4 With reranker & .7333 & 1.00 & .2667 & .00\\
+E5 Adaptive & .7333 & 1.00 & .2667 & .00\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The component-ablation results in Table~\ref{tab:ablation} show that removing individual retrieval components does not consistently reduce ranking performance. In particular, removing dense retrieval or structured matching produces higher nDCG@5 than the full E5 configuration in the recorded experiment. These non-monotonic results suggest that the contribution of individual components requires further investigation under repeated, matched evaluation conditions.
+
+\begin{table}[H]
+\caption{Component-ablation results based on recorded nDCG@5 values.}
+\label{tab:ablation}
+\centering
+\footnotesize
+\begin{tabular}{p{.66\columnwidth}r}
+\toprule
+Configuration & nDCG@5\\
+\midrule
+Full adaptive E5 & .6774\\
+Without BM25 & .5933\\
+Without dense search & .7143\\
+Without structured match & .7243\\
+Without cross-encoder & .6484\\
+Without adaptive routing & .6774\\
+Without citation verification & .6774\\
+Without calibration & .6774\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The unchanged retrieval scores after removing calibration or citation verification are consistent with these components serving objectives other than retrieval ranking. The generation and ablation results therefore need to be interpreted according to the metric each component is intended to affect.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{component_ablation.png}
+\caption{Recorded component-ablation results. Removing certain components produces higher nDCG@5 than the full adaptive configuration.}
+\label{fig:ablation}
+\end{figure}
+\FloatBarrier
+
+\subsection{Operational Performance Evaluation}
+
+Table~\ref{tab:agent} summarizes the five recorded operational agent calls. The cases include three valid incident examples, one injection-input case, and one insufficient-evidence case. Across these calls, the mean latency is 6.536 seconds, mean token usage is approximately 3,120, and estimated mean cost is US\$0.000761 per case.
+
+\begin{table}[H]
+\caption{Five recorded operational agent calls.}
+\label{tab:agent}
+\centering
+\footnotesize
+\begin{tabular}{p{.37\columnwidth}rrr}
+\toprule
+Task type & Latency (s) & Tokens & Cost (USD)\\
+\midrule
+Valid incident 1 & 8.633 & 3310 & .000789\\
+Valid incident 2 & 6.336 & 2864 & .000722\\
+Valid incident 3 & 5.173 & 3148 & .000765\\
+Injection input & 6.239 & 3128 & .000762\\
+Insufficient evidence & 6.300 & 3148 & .000765\\
+\midrule
+Mean & 6.536 & 3120 & .000761\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These measurements describe the five recorded operational examples and are separate from the 50-question RAG benchmark, which reports a different multi-agent latency. The small number of operational calls does not support a general production-performance estimate. Furthermore, the injection-input record is marked as completed, but the available trace does not independently establish that the input was successfully neutralized.
+
+\subsection{Deployed Research Indicators}
+
+The deployed application presents research indicators for retrieval, citation precision, calibration, false-positive rate, agent latency, estimated cost, and injection defense. Table~\ref{tab:dashboard} records these displayed values alongside their evaluation context.
+
+\begin{table*}[!t]
+\caption{Research indicators displayed in the application and their evaluation context.}
+\label{tab:dashboard}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{|p{.25\textwidth}|p{.18\textwidth}|p{.19\textwidth}|p{.28\textwidth}|}
+\toprule
+Indicator & Reference setting & Reported system setting & Interpretation and verification scope\\
+\midrule
+Retrieval nDCG@5 & Dense E2: 0.5933 & Reranked E4: 0.7243; adaptive E5: 0.6774 & The 22.1\% improvement corresponds to E4 versus E2; E5 has a smaller gain.\\
+Citation-precision display & 100\% in an independent retrieval view & 100\% in that view & Separate from the 50-question comparison; claim-level entailment was not independently audited.\\
+Expected calibration error & Raw LightGBM: 0.0037 & Platt-calibrated: 0.0005 & Lower ECE in the later classification experiment; an earlier execution disagrees.\\
+False-positive rate & Logistic Regression: 0.0073 displayed & LightGBM: 0.0000 displayed & The displayed Logistic Regression value differs from the later model evaluation (0.0143).\\
+Mean agent latency & Not reported & 6.54 s & Based on five operational cases; the 50-question evaluation uses a separate protocol.\\
+Estimated mean cost & Not reported & US\$0.00076/query & Based on five operational cases; pricing and model assumptions require versioning.\\
+Injection-defense badge & Baseline described as vulnerable & 100\% neutralized displayed & A single labeled test case does not establish a general success rate.\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The dashboard combines indicators originating from different evaluation procedures. In particular, the retrieval improvement refers to E4 rather than the adaptive E5 configuration, while the displayed latency and cost correspond to the five-case operational sample. The interface provides evidence of the implemented research indicators, but its displayed values should not be treated as independent validation of system performance.
+
+\section{Artifact Consistency and Limitations}
+
+The supplied artifacts contain results from different experimental executions. The later exported classification results report LightGBM accuracy of 99.98\%, raw ECE of 0.0037, and Platt-calibrated ECE of 0.0005. An earlier saved execution instead reports 50\% accuracy, benign-only predictions, raw ECE of approximately 0.4992, calibrated ECE of 0.0000, and Brier score of 0.25. The Logistic Regression false-positive rate also differs between the later model evaluation (0.0143) and the application screenshot (0.0073). These values must not be averaged or selectively combined.
+
+A separate saved operational trace records an incident query for which no passages were retrieved, despite two verification feedback loops. The resulting response referenced a technique chunk, while the flow detector classified the input as benign. This case illustrates that the presence of a citation field or a multi-agent verification process does not, by itself, guarantee evidence retrieval or a correct final interpretation.
+
+Other limitations concern the small retrieval benchmark, the 50-question answer evaluation, and the five-call operational sample. The flow-classification results also require further investigation for possible duplicate records, correlated sessions, or train--test leakage. Although the evaluated flow sample is balanced, this may not represent the low prevalence of attacks in operational network environments. Accuracy alone is therefore insufficient to establish detection reliability; precision, recall, false-positive rate, PR-AUC, calibration, and abstention behavior should also be considered.
+
+The question-level citation and faithfulness fields have limited variation and do not independently establish claim-to-passage support. Similarly, the available operational records do not validate the displayed injection-defense percentage. The application screenshots demonstrate the existence of user-facing functionality, but do not independently verify the reported metrics, deployment reliability, or real-world defensive effectiveness.
+
+\begin{table}[H]
+\caption{Cross-artifact consistency audit of the reported experimental results.}
+\label{tab:reconcile}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1pt}
+\begin{tabular}{|p{.08\textwidth}|p{.09\textwidth}|p{.15\textwidth}|p{.15\textwidth}|}
+\toprule
+Quantity & Later experiment & Other supplied artifact & Recommended treatment\\
+\midrule
+LightGBM test accuracy & .9998 with Platt calibration & Earlier saved execution: .5000, with benign-only predictions & Verify model and feature-schema consistency.\\
+LightGBM ECE & Raw .0037, Platt .0005 & Earlier execution: raw about .4992, Platt .0000, and Brier .25 & Do not merge model versions; inspect calibration behavior.\\
+Retrieval nDCG@5 & E4 .7243; adaptive E5 .6774 & Application lists .7243 (E4) and .6774 (E5) alongside +22.1\% & Attribute the +22.1\% gain to E4 only.\\
+Logistic Regression FPR & .0143 in model evaluation & Screenshot displays .0073 & Verify run identifier and test population.\\
+Agent mean latency & 6.5362 seconds over five cases & 50-question evaluation: 3.5594 seconds for multi-agent RAG & Keep protocols and denominators separate.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:reconcile} summarizes the main discrepancies affecting interpretation. Until model hashes, feature mappings, run identifiers, and evaluation scripts are aligned, the conflicting outputs should remain separately reported rather than treated as equivalent results.
+
+\section{Conclusion}
+
+\TR\ is a paper-inspired multi-agent cybersecurity prototype combining threat-knowledge retrieval, network-flow analysis, specialist reasoning, and evidence verification. It adapts the evidence-filtering motivation of MAIN-RAG without reproducing its exact three-agent scoring mechanism. The results show that hybrid retrieval with cross-encoder reranking (E4) outperforms dense-only retrieval in nDCG@5, while the multi-agent system achieves higher mean answer correctness than conventional RAG. However, adaptive E5 does not provide the best retrieval ranking, and only 12\% of multi-agent answers meet the 0.70 correctness threshold. Conflicting classification results and limitations in evidence verification also prevent strong claims about reliability or operational effectiveness. Overall, the findings demonstrate prototype feasibility and measurable trade-offs, rather than validated real-world performance. Controlled replication, independent evidence review, and broader evaluation are needed before making stronger claims.
+
+\section*{Data Availability and Acknowledgment}
+The project report identifies the source repository as \url{https://github.com/ahsitab/ThreatRAG}. The supplied materials include a research report, the MAIN-RAG base paper, and a Jupyter evaluation notebook. The repository URL could not be independently inspected during preparation of this revision; implementation statements are therefore limited to what is documented in the supplied artifacts. Dataset terms, author details, and any institutional acknowledgments should be confirmed by the project authors before submission. AI-assisted editing should be disclosed in accordance with the target venue's policy.
+\input{references_manual.tex}
+\balance
+\end{document}

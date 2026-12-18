@@ -6,8 +6,8 @@ This revision removes file-format terminology from scholarly captions, converts 
 From this directory, run:
 
 ```bash
-pdflatex -interaction=nonstopmode -halt-on-error ThreatRAG_IEEE_Access_Clean_Final.tex
-pdflatex -interaction=nonstopmode -halt-on-error ThreatRAG_IEEE_Access_Clean_Final.tex
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
 The manuscript uses the IEEEtran journal class; final submissions to IEEE Access must use the publisher's current class/template.

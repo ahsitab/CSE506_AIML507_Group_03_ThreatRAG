@@ -106,19 +106,26 @@ def create_presentation():
     p_sub.space_before = Pt(6)
 
     # Metadata card
-    meta_box = slide1.shapes.add_textbox(Inches(1.0), Inches(4.8), Inches(11.3), Inches(1.8))
+    meta_box = slide1.shapes.add_textbox(Inches(1.0), Inches(4.5), Inches(11.3), Inches(2.2))
     tf_m = meta_box.text_frame
+    tf_m.word_wrap = True
     p_m1 = tf_m.paragraphs[0]
-    p_m1.text = "Candidate / Researcher: Asfar Hossain Sitab (MSc in Artificial Intelligence and Machine Learning)"
+    p_m1.text = "Group Members: Asfar Hossain Sitab • Shayma Binte Hamid • Parmita Hossain Simia • Sababa Hoque Saba"
     p_m1.font.size = Pt(13)
     p_m1.font.bold = True
     p_m1.font.color.rgb = COLOR_DARK
 
     p_m2 = tf_m.add_paragraph()
-    p_m2.text = "Repository: https://github.com/ahsitab/ThreatRAG  |  Assessment: Midterm Project (20 Marks)"
+    p_m2.text = "Department of Computer Science and Engineering, East West University, Dhaka, Bangladesh"
     p_m2.font.size = Pt(12)
     p_m2.font.color.rgb = COLOR_MUTED
     p_m2.space_before = Pt(4)
+
+    p_m3 = tf_m.add_paragraph()
+    p_m3.text = "Repository: https://github.com/ahsitab/ThreatRAG  |  Course: AI506 / AIML-507 (20 Marks)"
+    p_m3.font.size = Pt(11)
+    p_m3.font.color.rgb = COLOR_MUTED
+    p_m3.space_before = Pt(4)
 
     # -------------------------------------------------------------
     # SLIDE 2: Problem and Objectives
@@ -248,17 +255,17 @@ def create_presentation():
     # -------------------------------------------------------------
     slide8 = prs.slides.add_slide(prs.slide_layouts[6])
     add_header(slide8, "Measured Experimental Results: ThreatRAG vs. Baseline (N=50)")
-    add_card(slide8, 0.8, 1.6, 11.7, 5.2, "Head-to-Head Measured Benchmark Performance", [
-        "Metric                                    Conventional RAG        Multi-Agent ThreatRAG        Improvement (Delta)",
+    add_card(slide8, 0.8, 1.6, 11.7, 5.2, "Head-to-Head Measured Benchmark Performance (Recomputed from CSV)", [
+        "Metric                                    Conventional RAG        Multi-Agent ThreatRAG        Measured Delta",
         "----------------------------------------------------------------------------------------------------------------",
-        "Passing Answers (>= 70%):                 36 / 50 (72.0%)         44 / 50 (88.0%)              +16.0% accuracy gain",
-        "Mean Faithfulness Score:                  0.78                    0.95                         +0.17 (+21.8%)",
-        "Citation Precision:                       75.0%                   100.0%                       +25.0% (Zero hallucinated citations)",
-        "Expected Calibration Error (ECE):         0.0037 (Raw)            0.0005 (Platt)               -86.5% calibration error reduction",
-        "Average Response Latency:                 3.20 seconds            5.82 seconds                 +2.62s overhead for 4 agents",
-        "Average Token Consumption:                1,200 tokens            3,119 tokens                 ~2.6x tokens due to multi-agent state",
-        "Average Cost per Query:                   $0.00028                $0.00076                     Extremely economical (< $0.001)",
-        "Prompt Injection Neutralization:          0.0% (Vulnerable)       100.0% (Neutralized)         Sanitizes override directives"
+        "Passing Answers (>= 0.70 threshold):      0 / 50 (0.0%)           6 / 50 (12.0%)               +12.0% pass gain",
+        "Mean Correctness Score (0-1 rubric):      0.1108                  0.3424                       +0.2316 (+209.0% rel.)",
+        "Mean Faithfulness Score (0-1):            0.7958                  0.8000                       +0.0042",
+        "Citation Precision Field:                 50.0%                   100.0%                       +50.0% (constant field)",
+        "Retrieval nDCG@5 (N=10 queries):          0.5933 (Dense E2)       0.7243 (E4) / 0.6774 (E5)    +22.1% (E4 vs E2)",
+        "Expected Calibration Error (ECE, N=6k):   0.0037 (Raw LGBM)       0.0005 (Platt) / 0.0003(Iso) -86.5% error reduction",
+        "Average Latency (50-Q / 5-case trace):    0.03 s (50-Q)           3.56 s (50-Q) / 6.54 s (5c)  39/50 feedback loops",
+        "Average Tokens & Cost (Summary / 5-case): 1,519 tok ($0.00034)    2,255 tok ($0.000631)        3,120 tok ($0.000761) 5c"
     ])
 
     # -------------------------------------------------------------
@@ -272,10 +279,10 @@ def create_presentation():
         "Failure Case (TID-014): 'Quantum tachyon modulation'. Baseline hallucinated a plausible quantum security attack; ThreatRAG Verification Agent caught low similarity (< 0.15), triggered 1 feedback retry, and correctly abstained with an insufficient-evidence qualification."
     ])
     add_card(slide9, 6.8, 1.6, 5.7, 5.2, "Quality-Cost Trade-Offs & Honest Limitations", [
-        "Quality vs Latency: Multi-agent deliberation adds 2.62 seconds of latency, which is acceptable for SOC triage where wrong decisions cause massive downtime.",
-        "Quality vs Cost: Multi-agent uses 2.6x more tokens but costs only $0.00076 per query.",
-        "Current Limitations: Evaluated on Friday DDoS and benign flows from CIC-IDS2017; expanding to advanced persistent threat (APT) multi-day campaigns is ongoing work.",
-        "Dependency: Hybrid retrieval quality depends on initial BM25 tokenization preserving CVE punctuation."
+        "Quality vs Latency: Multi-agent deliberation takes 3.56s (50-Q) or 6.54s (5-case) vs 0.03s baseline; 39/50 queries trigger feedback loops.",
+        "Low Strict Pass Rate: Only 6/50 (12%) multi-agent answers pass >=0.70 despite +209% mean correctness gain (0.3424 vs 0.1108).",
+        "Audit Findings: Constant per-question citation fields (1.0/0.5), E4 (0.7243) > E5 (0.6774), and balanced CIC-IDS2017 subset require replication.",
+        "Scope: Evaluated on CIC-IDS2017 Friday DDoS/benign subset; adversarial injection needs blinded testing beyond 1 trace case."
     ])
 
     # -------------------------------------------------------------
@@ -301,12 +308,12 @@ def create_presentation():
     # -------------------------------------------------------------
     slide11 = prs.slides.add_slide(prs.slide_layouts[6])
     add_header(slide11, "Conclusions, Contributions & Verification")
-    add_card(slide11, 0.8, 1.6, 5.6, 5.2, "Summary of Contributions", [
-        "1. Full AI506 Compliance: Implemented Coordinator, Retrieval, Reasoning, and Verification specialists with working feedback loops.",
-        "2. Adaptive Hybrid RAG: Fused dense semantic search, lexical BM25, and structured flow telemetry via RRF (k=60).",
-        "3. Confidence Calibration: Reduced ECE by 86.5% (0.0037 -> 0.0005) via post-hoc Platt Scaling on 6,000 test flows.",
-        "4. Empirical Superiority: Achieved 88.0% passing accuracy (+16%) and 100% citation precision over conventional single-agent RAG.",
-        "5. Strictly Defensive Posture: Human-in-the-Loop authorization gate prevents automated disruptions."
+    add_card(slide11, 0.8, 1.6, 5.6, 5.2, "Summary & Member Contributions", [
+        "Asfar Hossain Sitab: Architecture, multi-agent orchestrator, hybrid RAG, LightGBM calibration, FastAPI/Streamlit & experiments.",
+        "Shayma Binte Hamid: Literature review, MAIN-RAG mapping, dataset provenance analysis & IEEE report authoring.",
+        "Parmita Hossain Simia: 50-question AI506 benchmark validation, qualitative case/failure analysis & slides.",
+        "Sababa Hoque Saba: Retrieval/calibration verification, cross-artifact audit, documentation & viva prep.",
+        "Key Finding: Feasible 4-agent defensive prototype with clear quality-latency trade-offs and honest validity limits."
     ])
     add_card(slide11, 6.8, 1.6, 5.7, 5.2, "Project Deliverables & Repository Access", [
         "GitHub Repository (Public & Runnable):",
@@ -316,8 +323,8 @@ def create_presentation():
         "• Full source code (agents/, rag/, models/, app/, api/, tests/)",
         "• 50-Question Benchmark Suite (data/evaluation/)",
         "• AI506 Evaluation Comparison Report (reports/ai506_evaluation_results.md)",
-        "• IEEE 4-6 Page Conference Report (reports/ThreatRAG_AI506_IEEE.pdf)",
-        "• Presentation Slides (presentation/ThreatRAG_AI506_Presentation.pptx)",
+        "• Updated IEEE Final Report (reports/ThreatRAG_Report.pdf & report_source/main.tex)",
+        "• 12-Slide Presentation (presentation/ThreatRAG_AI506_Presentation.pptx & .pdf)",
         "• Live Demonstration Script & Viva Prep Guide (presentation/)"
     ])
 

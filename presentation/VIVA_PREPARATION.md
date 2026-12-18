@@ -1,7 +1,8 @@
 # ThreatRAG: Technical Viva & Inspection Preparation Guide
 **Course:** AI506 — Multi-Agent Retrieval-Augmented Generation Systems  
 **Context:** MSc Midterm Viva & Project Inspection (20 Marks)  
-**Student / Researcher:** Asfar Hossain Sitab  
+**Group Members:** Asfar Hossain Sitab, Shayma Binte Hamid, Parmita Hossain Simia, Sababa Hoque Saba  
+**Institution:** Department of Computer Science and Engineering, East West University  
 
 ---
 
@@ -75,12 +76,12 @@ The only isolated variables are the multi-agent task planning, hybrid fusion, cr
 
 ### Q9: What metrics did you measure and what were the results?
 **Answer:**  
-We measured:
-1. **Answer Correctness:** Multi-Agent ThreatRAG achieved **88.0% passing accuracy** (44/50) vs. **72.0%** (36/50) for the baseline (+16.0% gain).
-2. **Faithfulness Score (RAGAs):** **0.95** for ThreatRAG vs. **0.78** for the baseline (+21.8% gain).
-3. **Citation Precision:** **100.0%** for ThreatRAG vs. **75.0%** for the baseline.
-4. **Efficiency (Latency):** **5.82s** for ThreatRAG vs. **3.20s** for the baseline (+2.62s overhead for 4 agents).
-5. **Token Cost:** **3,119 tokens ($0.00076)** vs. **1,200 tokens ($0.00028)**.
+Across the 50-question AI506 benchmark (`reports/ai506_baseline_comparison.csv`), we measured:
+1. **Answer Correctness:** Mean correctness score rose from **0.1108** (Conventional RAG) to **0.3424** (Multi-Agent ThreatRAG, **+209.0% relative gain**), with **6/50 (12.0%)** passing the strict $\ge 0.70$ threshold vs **0/50 (0.0%)** for the baseline.
+2. **Faithfulness Score:** **0.8000** for ThreatRAG vs **0.7958** for the baseline.
+3. **Citation Precision Field:** **100.0%** for ThreatRAG vs **50.0%** for the baseline (with our report noting that constant exported fields require independent claim-level entailment auditing).
+4. **Retrieval Quality ($N=10$ queries):** nDCG@5 improved from **0.5933 (E2 Dense)** to **0.7243 (E4 Hybrid + Cross-Encoder)** (+22.1%) and **0.6774 (E5 Adaptive Hybrid)**.
+5. **Efficiency (Latency & Cost):** In the 50-question benchmark, Multi-Agent averaged **3.56s** (vs **0.03s** baseline) and **2,255 tokens ($0.000631/query)** (vs **1,519 tokens / $0.000340**). In the 5-case operational trace (`reports/tables/agent_performance.csv`), mean latency was **6.54s** with **3,120 tokens ($0.000761/query)**.
 
 ---
 
@@ -107,6 +108,7 @@ In cybersecurity incident response, automated remediation carries enormous opera
 
 ### Q13: What are the project's honest limitations and threats to validity?
 **Answer:**  
-1. **Network Flow Evaluation:** Currently evaluated on Friday DDoS and benign flows from CIC-IDS2017; expanding to advanced persistent threats (APTs) spanning multiple weeks is ongoing work.
-2. **Latency Trade-Off:** Multi-agent deliberation adds 2.62 seconds of latency compared to single-agent RAG.
-3. **Lexical Tokenization Sensitivity:** BM25 matching relies on security tokenizers preserving dots and hyphens in CVEs and ATT&CK codes; malformed OCR logs can degrade sparse retrieval.
+1. **Low Strict Pass Rate & Small Benchmarks:** Only 6/50 (12.0%) answers exceed the strict 0.70 threshold, and the retrieval benchmark is small ($N=10$ with saturated Recall@5 = 1.00).
+2. **Cross-Artifact Discrepancies:** As documented in `reports/ThreatRAG_Report.pdf`, earlier notebook outputs showed conflicting LightGBM calibration/accuracy vs. the later 6,000-flow CSV (`99.98%`, ECE `0.0005`), and E4 (`0.7243`) outperformed adaptive E5 (`0.6774`) in nDCG@5.
+3. **Evaluation Scope & Latency:** Evaluated on a balanced CIC-IDS2017 subset rather than imbalanced production traffic; multi-agent feedback loops (triggered in 39/50 queries) add 3.53s latency over the baseline.
+4. **Citation & Injection Auditing:** Exported per-question citation fields are constant (1.0 / 0.5) and prompt-injection defense was logged on a single labeled trace case; independent claim-level entailment checks and blinded adversarial tests remain future work.

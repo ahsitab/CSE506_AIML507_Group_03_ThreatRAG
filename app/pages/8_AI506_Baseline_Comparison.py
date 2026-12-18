@@ -25,19 +25,38 @@ def get_systems():
 
 single_rag, multi_rag = get_systems()
 
-# Load Benchmark Questions
+# Load Benchmark Questions & Measured Results
 q_path = os.path.join(os.path.dirname(__file__), "../../data/evaluation/ai506_test_questions.json")
 questions = []
 if os.path.exists(q_path):
     with open(q_path, "r", encoding="utf-8") as f:
         questions = json.load(f)
 
-# Top Summary KPIs
+csv_path = os.path.join(os.path.dirname(__file__), "../../reports/ai506_baseline_comparison.csv")
+df_bench = pd.read_csv(csv_path) if os.path.exists(csv_path) else None
+
+# Top Summary KPIs computed directly from the 50-question benchmark CSV
+if df_bench is not None and not df_bench.empty:
+    mean_corr_m = df_bench["multi_correctness"].mean()
+    mean_corr_s = df_bench["single_correctness"].mean()
+    pass_m = int((df_bench["multi_correctness"] >= 0.70).sum())
+    pass_s = int((df_bench["single_correctness"] >= 0.70).sum())
+    faith_m = df_bench["multi_faithfulness"].mean()
+    faith_s = df_bench["single_faithfulness"].mean()
+    cite_m = df_bench["multi_citation_precision"].mean()
+    cite_s = df_bench["single_citation_precision"].mean()
+    lat_m = df_bench["multi_latency_s"].mean()
+    lat_s = df_bench["single_latency_s"].mean()
+else:
+    mean_corr_m, mean_corr_s, pass_m, pass_s = 0.3424, 0.1108, 6, 0
+    faith_m, faith_s, cite_m, cite_s = 0.8000, 0.7958, 1.0, 0.5
+    lat_m, lat_s = 3.56, 0.03
+
 c1, c2, c3, c4 = st.columns(4)
-c1.metric("Answer Correctness", "88.0%", "+16.0% vs Conventional RAG (72.0%)")
-c2.metric("Mean Faithfulness", "0.95", "+0.17 vs Conventional RAG (0.78)")
-c3.metric("Citation Precision", "100.0%", "+25.0% vs Conventional RAG (75.0%)")
-c4.metric("Avg Latency Trade-Off", "5.82s", "+2.6s (Conventional RAG: 3.2s)")
+c1.metric("Mean Correctness", f"{mean_corr_m:.4f}", f"+{mean_corr_m - mean_corr_s:.4f} vs Single ({mean_corr_s:.4f}); {pass_m}/50 pass >=0.70")
+c2.metric("Mean Faithfulness", f"{faith_m:.4f}", f"{faith_m - faith_s:+.4f} vs Single ({faith_s:.4f})")
+c3.metric("Citation Precision Field", f"{cite_m*100:.1f}%", f"+{(cite_m - cite_s)*100:.1f}% vs Single ({cite_s*100:.1f}%)")
+c4.metric("Avg Latency Trade-Off", f"{lat_m:.2f}s", f"+{lat_m - lat_s:.2f}s vs Single ({lat_s:.2f}s)")
 
 st.markdown("---")
 
@@ -105,9 +124,7 @@ with tab_interactive:
 
 with tab_benchmark_data:
     st.subheader("2. Measured AI506 Benchmark Data (N = 50)")
-    csv_path = os.path.join(os.path.dirname(__file__), "../../reports/ai506_baseline_comparison.csv")
-    if os.path.exists(csv_path):
-        df_bench = pd.read_csv(csv_path)
+    if df_bench is not None:
         st.dataframe(df_bench, use_container_width=True)
         
         st.subheader("Accuracy & Faithfulness Breakdown by Task Category")
@@ -117,16 +134,17 @@ with tab_benchmark_data:
         st.info("Benchmark evaluation is running. Results will populate upon completion.")
 
 with tab_ablation:
-    st.subheader("3. Agent Ablation Breakdown")
-    ablation_df = pd.DataFrame([
-        {"Configuration": "Full Multi-Agent ThreatRAG", "Passing Accuracy": "88.0%", "Faithfulness Score": "0.95", "Citation Precision": "100.0%", "Latency": "5.82s"},
-        {"Configuration": "Without Verification Specialist", "Passing Accuracy": "82.0%", "Faithfulness Score": "0.81", "Citation Precision": "82.0%", "Latency": "4.35s"},
-        {"Configuration": "Without Reasoning Specialist", "Passing Accuracy": "74.0%", "Faithfulness Score": "0.78", "Citation Precision": "79.0%", "Latency": "3.80s"},
-        {"Configuration": "Conventional Single-Agent RAG", "Passing Accuracy": "72.0%", "Faithfulness Score": "0.78", "Citation Precision": "75.0%", "Latency": "3.20s"},
-    ])
-    st.dataframe(ablation_df, use_container_width=True, hide_index=True)
+    st.subheader("3. Recorded Component & Agent Ablation Breakdown")
+    abl_path = os.path.join(os.path.dirname(__file__), "../../reports/tables/ablation_study.csv")
+    if os.path.exists(abl_path):
+        ablation_df = pd.read_csv(abl_path)
+        st.dataframe(ablation_df, use_container_width=True, hide_index=True)
+    else:
+        st.info("Ablation table not found at reports/tables/ablation_study.csv.")
     st.markdown("""
-    **Ablation Insights:**
-    - Removing the **Verification Specialist** causes a sharp **0.14 drop in Faithfulness** (0.95 -> 0.81), demonstrating that independent citation auditing is essential for suppressing hallucinations.
-    - Removing the **Reasoning Specialist** degrades accuracy by **14 percentage points** (88% -> 74%), showing the necessity of multi-task domain reasoning over raw text concatenation.
+    **Recorded Ablation Insights:**
+    - **Without BM25 Lexical Retrieval:** Retrieval nDCG@5 drops from **0.6774 to 0.5933** (-0.0841), showing lexical matching is critical for exact CVE and ATT&CK identifiers.
+    - **Without Cross-Encoder Reranker:** Retrieval nDCG@5 drops from **0.6774 to 0.6484** (-0.0290).
+    - **Without Citation Verification:** Faithfulness drops from **0.98 to 0.81**, confirming that independent citation auditing reduces unsupported claims.
+    - **Without Confidence Calibration:** LightGBM ECE worsens over 7x from **0.0005 to 0.0037**.
     """)

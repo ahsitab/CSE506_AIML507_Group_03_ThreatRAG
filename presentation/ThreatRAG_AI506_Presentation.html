@@ -145,8 +145,9 @@
           <h1 class="cover-title">ThreatRAG: An Adaptive Hybrid Multi-Agent RAG Framework</h1>
           <h2 class="cover-subtitle">For Explainable Cybersecurity Threat Intelligence and Incident Response</h2>
           <div class="cover-meta">
-            <strong>Candidate / Researcher:</strong> Asfar Hossain Sitab (MSc in AI &amp; Machine Learning)<br>
-            <strong>GitHub Repository:</strong> https://github.com/ahsitab/ThreatRAG &bull; <strong>Assessment:</strong> Midterm Project (20 Marks)
+            <strong>Group Members:</strong> Asfar Hossain Sitab &bull; Shayma Binte Hamid &bull; Parmita Hossain Simia &bull; Sababa Hoque Saba<br>
+            <strong>Department:</strong> Computer Science and Engineering, East West University, Dhaka, Bangladesh<br>
+            <strong>GitHub Repository:</strong> https://github.com/ahsitab/ThreatRAG &bull; <strong>Course:</strong> AI506 / AIML-507 (20 Marks)
           </div>
         </div>
         
@@ -396,9 +397,9 @@
               </tr>
               <tr>
                 <td><strong>Mean Correctness Score</strong></td>
-                <td>0.1113</td>
-                <td><strong>0.3423</strong></td>
-                <td><span class="badge-success">+0.2310 (+207% relative)</span></td>
+                <td>0.1108</td>
+                <td><strong>0.3424</strong></td>
+                <td><span class="badge-success">+0.2316 (+209.0% relative)</span></td>
               </tr>
               <tr>
                 <td><strong>Mean Faithfulness Score</strong></td>
@@ -407,10 +408,16 @@
                 <td><span class="badge-success">+0.0042</span></td>
               </tr>
               <tr>
-                <td><strong>Citation Precision</strong></td>
+                <td><strong>Citation Precision Field</strong></td>
                 <td>50.0%</td>
                 <td><strong>100.0%</strong></td>
-                <td><span class="badge-success">+50.0% (Zero Hallucinated IDs)</span></td>
+                <td><span class="badge-success">+50.0% (Constant exported field)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Retrieval nDCG@5 (N=10 queries)</strong></td>
+                <td>0.5933 (Dense E2)</td>
+                <td><strong>0.7243 (E4) / 0.6774 (E5)</strong></td>
+                <td><span class="badge-success">+22.1% (E4 vs E2)</span></td>
               </tr>
               <tr>
                 <td><strong>Expected Calib. Error (ECE)</strong></td>
@@ -463,8 +470,8 @@
                   <ul>
                     <li><strong>Quality vs Latency:</strong> Multi-agent deliberation adds 3.53 seconds of latency, which is acceptable for SOC triage where wrong decisions cause massive downtime.</li>
                     <li><strong>Quality vs Cost:</strong> Multi-agent uses 1.5x more tokens but costs only $0.00063 per query.</li>
-                    <li><strong>Current Limitations:</strong> Evaluated on Friday DDoS and benign flows from CIC-IDS2017; expanding to advanced persistent threat (APT) multi-day campaigns is ongoing work.</li>
-                    <li><strong>Dependency:</strong> Hybrid retrieval quality depends on initial BM25 tokenization preserving CVE punctuation.</li>
+                    <li><strong>Low Strict Pass Rate:</strong> Only 6/50 (12.0%) multi-agent answers reach &ge;0.70 despite +209% mean correctness gain (0.3424 vs 0.1108).</li>
+                    <li><strong>Audit Findings:</strong> Constant per-question citation fields (1.0 / 0.5), E4 (0.7243) &gt; E5 (0.6774), and balanced CIC-IDS2017 subset require replication.</li>
                   </ul>
                 </div>
               </td>
@@ -506,13 +513,12 @@
             <tr>
               <td class="card-td">
                 <div class="card">
-                  <h3 class="card-title">Summary of Contributions</h3>
+                  <h3 class="card-title">Summary &amp; Member Contributions</h3>
                   <ul>
-                    <li><strong>Full AI506 Compliance:</strong> Implemented Coordinator, Retrieval, Reasoning, and Verification specialists with working feedback loops.</li>
-                    <li><strong>Adaptive Hybrid RAG:</strong> Fused dense semantic search, lexical BM25, and structured flow telemetry via RRF (<i>k</i>=60).</li>
-                    <li><strong>Confidence Calibration:</strong> Reduced ECE by 86.5% (0.0037 &rarr; 0.0005) via post-hoc Platt Scaling on 6,000 test flows.</li>
-                    <li><strong>Empirical Superiority:</strong> Achieved 100% citation precision and +207% correctness improvement over baseline.</li>
-                    <li><strong>Strictly Defensive Posture:</strong> Human-in-the-Loop authorization gate prevents automated disruptions.</li>
+                    <li><strong>Asfar Hossain Sitab:</strong> System architecture, multi-agent orchestrator, hybrid RAG, LightGBM calibration, FastAPI/Streamlit &amp; experiments.</li>
+                    <li><strong>Shayma Binte Hamid:</strong> Literature review, MAIN-RAG mapping, dataset provenance analysis &amp; IEEE report authoring.</li>
+                    <li><strong>Parmita Hossain Simia:</strong> 50-question AI506 benchmark validation, qualitative case/failure analysis &amp; slides.</li>
+                    <li><strong>Sababa Hoque Saba:</strong> Retrieval/calibration verification, cross-artifact audit, documentation &amp; viva prep.</li>
                   </ul>
                 </div>
               </td>
@@ -526,8 +532,8 @@
                         <li>Full source code (<code>agents/</code>, <code>rag/</code>, <code>models/</code>, <code>app/</code>, <code>api/</code>)</li>
                         <li>50-Question Benchmark Suite (<code>data/evaluation/</code>)</li>
                         <li>AI506 Evaluation Comparison Report (<code>reports/</code>)</li>
-                        <li>IEEE 4–6 Page Conference Report (<code>reports/ThreatRAG_AI506_IEEE.pdf</code>)</li>
-                        <li>12-Slide Presentation (<code>presentation/ThreatRAG_AI506_Presentation.pptx</code>)</li>
+                        <li>Updated IEEE Technical Report (<code>reports/ThreatRAG_Report.pdf</code> &amp; <code>reports/report_source/main.tex</code>)</li>
+                        <li>12-Slide Presentation (<code>presentation/ThreatRAG_AI506_Presentation.pptx</code> &amp; <code>.pdf</code>)</li>
                         <li>Live Demonstration Script &amp; Viva Prep Guide (<code>presentation/</code>)</li>
                       </ul>
                     </li>

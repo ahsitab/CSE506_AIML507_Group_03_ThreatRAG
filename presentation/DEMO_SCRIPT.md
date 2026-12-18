@@ -1,7 +1,8 @@
 # ThreatRAG: Official AI506 Live Demonstration Script
 **Course:** AI506 — Multi-Agent Retrieval-Augmented Generation Systems  
 **Session Duration:** 20–30 Minutes (Presentation: 8–10 min | Live Demo: 7–10 min | Viva: 5–10 min)  
-**Presenter / Student:** Asfar Hossain Sitab  
+**Presenters / Group Members:** Asfar Hossain Sitab, Shayma Binte Hamid, Parmita Hossain Simia, Sababa Hoque Saba  
+**Institution:** Department of Computer Science and Engineering, East West University  
 **Live URL:** `http://localhost:8501`  
 
 ---
@@ -72,14 +73,15 @@
 
 ### Stage 5: Empirical Benchmark & Ablation Wrap-Up (Minute 7:30 – 9:00)
 1. **Show the 50-Question Benchmark Table & Charts** on the same page.
-2. **Key Metrics to Highlight:**
-   - Passing Accuracy: **88.0% (ThreatRAG)** vs **72.0% (Conventional RAG)** (+16%).
-   - Faithfulness: **0.95** vs **0.78**.
-   - Citation Precision: **100.0%** vs **75.0%**.
-   - Latency Trade-Off: **5.82s** vs **3.20s** (+2.6s latency for 4 collaborating agents).
-   - Cost: **$0.00076** per query.
-3. **Ablation Summary:**
-   - Disabling Verification drops Faithfulness to 0.81.
-   - Disabling Reasoning drops Accuracy to 74.0%.
+2. **Key Metrics to Highlight (Recomputed from `ai506_baseline_comparison.csv`):**
+   - **Mean Correctness Score:** **0.3424 (ThreatRAG)** vs **0.1108 (Conventional RAG)** (**+209.0% relative gain**).
+   - **Passing Answers ($\ge 0.70$):** **6/50 (12.0%)** vs **0/50 (0.0%)** (+12.0% under strict rubric threshold).
+   - **Mean Faithfulness:** **0.8000** vs **0.7958**.
+   - **Citation Precision Field:** **100.0%** vs **50.0%**.
+   - **Latency Trade-Off:** **3.56s** vs **0.03s** (+3.53s for 4 collaborating agents; 39/50 queries trigger feedback loops).
+   - **Tokens & Cost:** **2,255 tokens ($0.000631/query)** vs **1,519 tokens ($0.000340/query)** (and 6.54s / $0.000761 in the 5-case operational trace).
+3. **Ablation & Retrieval Summary:**
+   - Retrieval nDCG@5 ($N=10$): **0.7243 (E4 Hybrid+Rerank)** and **0.6774 (E5 Adaptive)** vs **0.5933 (E2 Dense-only)**.
+   - Disabling BM25 drops nDCG@5 from 0.6774 to **0.5933**; disabling Citation Verification drops Faithfulness from 0.98 to **0.81**.
 4. **Handover to Viva:**
    > *"This concludes the live demonstration of ThreatRAG. I am now ready for your questions."*
