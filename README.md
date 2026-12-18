@@ -10,7 +10,7 @@
 | Resource | Link / Path |
 | :--- | :--- |
 | **Live Web Application (Streamlit Cloud)** | [https://threatraga507.streamlit.app/](https://threatraga507.streamlit.app/) |
-| **GitHub Repository** | [https://github.com/ahsitab/ThreatRAG](https://github.com/ahsitab/ThreatRAG) |
+| **GitHub Repository** | [https://github.com/ahsitab/CSE506_AIML507_Group_03_ThreatRAG](https://github.com/ahsitab/CSE506_AIML507_Group_03_ThreatRAG) |
 | **IEEE Technical Report (PDF)** | [report/Group3_Report.pdf](report/Group3_Report.pdf) ([LaTeX Source](report/source/main.tex)) |
 | **Final Demonstration Slides (PDF & PPTX)** | [slides/Group3_Slides.pdf](slides/Group3_Slides.pdf) \| [slides/Group3_Slides.pptx](slides/Group3_Slides.pptx) |
 | **50-Question Evaluation Benchmark** | [data/evaluation/ai506_test_questions.json](data/evaluation/ai506_test_questions.json) ([CSV](data/evaluation/ai506_test_questions.csv)) |
@@ -138,8 +138,8 @@ python models/train.py
 
 ### A. Local Environment Setup
 ```bash
-git clone https://github.com/ahsitab/ThreatRAG.git
-cd ThreatRAG
+git clone https://github.com/ahsitab/CSE506_AIML507_Group_03_ThreatRAG.git
+cd CSE506_AIML507_Group_03_ThreatRAG
 
 python -m venv venv
 # Windows:
