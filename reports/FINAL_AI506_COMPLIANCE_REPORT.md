@@ -27,7 +27,7 @@
 | **REQ-12** | Sufficient vs Insufficient Evidence Testing | Evaluated on 4 ungrounded queries (e.g., `TID-014`); single-agent hallucinates while ThreatRAG safely abstains. | **PASS** |
 | **REQ-13** | Quality-Cost Trade-Off Analysis | Measured trade-off documented: +207% correctness & 100% citation precision for +3.53s latency and $0.00063/query. | **PASS** |
 | **REQ-14** | IEEE Report | Updated IEEE-style report in LaTeX (`reports/report_source/main.tex`) and compiled PDF (`reports/ThreatRAG_Report.pdf`). | **PASS** |
-| **REQ-15** | 12-Slide Presentation matching Syllabus | PowerPoint created at `presentation/ThreatRAG_AI506_Presentation.pptx` and PDF at `presentation/ThreatRAG_AI506_Presentation.pdf`. | **PASS** |
+| **REQ-15** | Final Presentation Slides | 18-slide final demonstration PowerPoint at `presentation/ThreatRAG_Final_Presentation.pptx`. | **PASS** |
 | **REQ-16** | 7–10 Minute Live Demonstration Script | Precise step-by-step walkthrough created at `presentation/DEMO_SCRIPT.md`. | **PASS** |
 | **REQ-17** | Demonstration Queries Profile | 4 curated live demonstration query profiles formatted in `presentation/DEMO_QUERIES.json`. | **PASS** |
 | **REQ-18** | Viva Preparation Guide (13 Questions) | In-depth technical questions and bulletproof answers in `presentation/VIVA_PREPARATION.md`. | **PASS** |
@@ -63,9 +63,7 @@ Expected Calib. Error (ECE):  0.0037 (Raw)        0.0005 (Platt)[-86.5%]
   - LaTeX Source: `reports/report_source/main.tex`
   - Final Report PDF: `reports/ThreatRAG_Report.pdf`
 - **Presentation Slide Deck:**
-  - PowerPoint Presentation: `presentation/ThreatRAG_AI506_Presentation.pptx`
-  - HTML Slide Deck: `presentation/ThreatRAG_AI506_Presentation.html`
-  - Printable PDF: `presentation/ThreatRAG_AI506_Presentation.pdf`
+  - PowerPoint Presentation (18 slides): `presentation/ThreatRAG_Final_Presentation.pptx`
 - **Evaluation Benchmark Data:**
   - JSON Benchmark Suite: `data/evaluation/ai506_test_questions.json`
   - CSV Benchmark Suite: `data/evaluation/ai506_test_questions.csv`

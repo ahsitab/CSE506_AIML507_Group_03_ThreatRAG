@@ -122,8 +122,7 @@ ThreatRAG/
 ├── evaluation/                   # Evaluation harnesses (retrieval, generation, agents, ablation)
 ├── models/                       # ML training, feature scaling, and calibration engines
 ├── presentation/                 # AI506 Presentation & Demonstration Deliverables
-│   ├── ThreatRAG_AI506_Presentation.pptx # 12-slide Widescreen PowerPoint Presentation
-│   ├── ThreatRAG_AI506_Presentation.pdf  # 12-slide Landscape Printable Presentation
+│   ├── ThreatRAG_Final_Presentation.pptx # 18-slide Final Demonstration Presentation
 │   ├── DEMO_SCRIPT.md            # 7-10 minute Live Demonstration Script
 │   ├── VIVA_PREPARATION.md       # Technical Viva Prep Guide (13 in-depth Q&A)
 │   └── DEMO_QUERIES.json         # Curated demonstration input profiles
@@ -200,7 +199,7 @@ ThreatRAG is fully compliant with the **AI506 Multi-Agent Retrieval-Augmented Ge
 
 ### 5. Official Deliverables Summary
 - **IEEE Technical Report (Updated Final Report):** [`reports/ThreatRAG_Report.pdf`](file:///e:/SITAB_MSc/AIML-507/Project-507/reports/ThreatRAG_Report.pdf) & LaTeX source [`reports/report_source/main.tex`](file:///e:/SITAB_MSc/AIML-507/Project-507/reports/report_source/main.tex)
-- **12-Slide Presentation:** [`presentation/ThreatRAG_AI506_Presentation.pptx`](file:///e:/SITAB_MSc/AIML-507/Project-507/presentation/ThreatRAG_AI506_Presentation.pptx) & [`presentation/ThreatRAG_AI506_Presentation.pdf`](file:///e:/SITAB_MSc/AIML-507/Project-507/presentation/ThreatRAG_AI506_Presentation.pdf)
+- **18-Slide Final Presentation:** [`presentation/ThreatRAG_Final_Presentation.pptx`](file:///e:/SITAB_MSc/AIML-507/Project-507/presentation/ThreatRAG_Final_Presentation.pptx)
 - **Live Demo Script (7–10 min):** [`presentation/DEMO_SCRIPT.md`](file:///e:/SITAB_MSc/AIML-507/Project-507/presentation/DEMO_SCRIPT.md)
 - **Technical Viva Preparation Guide:** [`presentation/VIVA_PREPARATION.md`](file:///e:/SITAB_MSc/AIML-507/Project-507/presentation/VIVA_PREPARATION.md)
 - **Final AI506 Compliance Audit:** [`reports/FINAL_AI506_COMPLIANCE_REPORT.md`](file:///e:/SITAB_MSc/AIML-507/Project-507/reports/FINAL_AI506_COMPLIANCE_REPORT.md)
