@@ -303,12 +303,12 @@ docker compose down
 
 **Department of Computer Science and Engineering, East West University, Dhaka, Bangladesh**
 
-| Group Member | Primary Project Contributions |
-| :--- | :--- |
-| **Asfar Hossain Sitab** | System architecture, multi-agent orchestration (`agents/`), hybrid RAG engine (`rag/`), LightGBM calibration (`models/`), FastAPI/Streamlit deployment, and experimental evaluation. |
-| **Shayma Binte Hamid** | Literature review & MAIN-RAG mapping, dataset provenance & preprocessing analysis, and IEEE report authoring & editing. |
-| **Parmita Hossain Simia** | 50-question AI506 benchmark validation, qualitative case & failure analysis, and presentation slides preparation. |
-| **Sababa Hoque Saba** | Retrieval & calibration verification, cross-artifact consistency auditing, documentation, and viva/demonstration preparation. |
+| Student ID | Group Member | Primary Project Contributions |
+| :--- | :--- | :--- |
+| `2026-2-74-008` | **Asfar Hossain Sitab** | System architecture, multi-agent orchestration (`agents/`), hybrid RAG engine (`rag/`), LightGBM calibration (`models/`), FastAPI/Streamlit deployment, and experimental evaluation. |
+| `2026-2-74-003` | **Sababa Hoque Saba** | Retrieval & calibration verification, cross-artifact consistency auditing, documentation, and viva/demonstration preparation. |
+| `2026-2-74-007` | **Parmita Hossain Simia** | 50-question AI506 benchmark validation, qualitative case & failure analysis, and presentation slides preparation. |
+| `2026-2-74-018` | **Shayma Binte Hamid** | Literature review & MAIN-RAG mapping, dataset provenance & preprocessing analysis, and IEEE report authoring & editing. |
 
 ---
 

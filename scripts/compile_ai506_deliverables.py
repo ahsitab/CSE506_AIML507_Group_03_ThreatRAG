@@ -392,7 +392,7 @@ def build_presentation_html():
           <h1 class="cover-title">ThreatRAG: An Adaptive Hybrid Multi-Agent RAG Framework</h1>
           <h2 class="cover-subtitle">For Explainable Cybersecurity Threat Intelligence and Incident Response</h2>
           <div class="cover-meta">
-            <strong>Group Members:</strong> Asfar Hossain Sitab &bull; Shayma Binte Hamid &bull; Parmita Hossain Simia &bull; Sababa Hoque Saba<br>
+            <strong>Group Members:</strong> Asfar Hossain Sitab (2026-2-74-008) &bull; Sababa Hoque Saba (2026-2-74-003) &bull; Parmita Hossain Simia (2026-2-74-007) &bull; Shayma Binte Hamid (2026-2-74-018)<br>
             <strong>Department:</strong> Computer Science and Engineering, East West University, Dhaka, Bangladesh<br>
             <strong>GitHub Repository:</strong> https://github.com/ahsitab/ThreatRAG &bull; <strong>Course:</strong> AI506 / AIML-507 (20 Marks)
           </div>
@@ -782,10 +782,10 @@ def build_presentation_html():
                 <div class="card">
                   <h3 class="card-title">Summary &amp; Member Contributions</h3>
                   <ul>
-                    <li><strong>Asfar Hossain Sitab:</strong> System architecture, multi-agent orchestrator, hybrid RAG, LightGBM calibration, FastAPI/Streamlit &amp; experiments.</li>
-                    <li><strong>Shayma Binte Hamid:</strong> Literature review, MAIN-RAG mapping, dataset provenance analysis &amp; IEEE report authoring.</li>
-                    <li><strong>Parmita Hossain Simia:</strong> 50-question AI506 benchmark validation, qualitative case/failure analysis &amp; slides.</li>
-                    <li><strong>Sababa Hoque Saba:</strong> Retrieval/calibration verification, cross-artifact audit, documentation &amp; viva prep.</li>
+                    <li><strong>Asfar Hossain Sitab (2026-2-74-008):</strong> System architecture, multi-agent orchestrator, hybrid RAG, LightGBM calibration, FastAPI/Streamlit &amp; experiments.</li>
+                    <li><strong>Sababa Hoque Saba (2026-2-74-003):</strong> Retrieval/calibration verification, cross-artifact audit, documentation &amp; viva prep.</li>
+                    <li><strong>Parmita Hossain Simia (2026-2-74-007):</strong> 50-question AI506 benchmark validation, qualitative case/failure analysis &amp; slides.</li>
+                    <li><strong>Shayma Binte Hamid (2026-2-74-018):</strong> Literature review, MAIN-RAG mapping, dataset provenance analysis &amp; IEEE report authoring.</li>
                   </ul>
                 </div>
               </td>
@@ -1002,7 +1002,7 @@ def build_final_compliance_report():
     report_content = """# AI506 MSc Midterm Project Specification: Final Compliance Report
 **Course:** AI506 — Multi-Agent Retrieval-Augmented Generation Systems  
 **Project Name:** ThreatRAG: An Adaptive Hybrid Retrieval-Augmented Generation Framework for Explainable Cybersecurity Threat Intelligence and Incident Response  
-**Group Members:** Asfar Hossain Sitab, Shayma Binte Hamid, Parmita Hossain Simia, Sababa Hoque Saba  
+**Group Members:** Asfar Hossain Sitab (2026-2-74-008), Sababa Hoque Saba (2026-2-74-003), Parmita Hossain Simia (2026-2-74-007), Shayma Binte Hamid (2026-2-74-018)  
 **Institution:** Department of Computer Science and Engineering, East West University, Dhaka, Bangladesh  
 **Assessment Total:** 20 Marks (Presentation & Viva: 20–30 Minutes)  
 **Verification Date:** 2026-12-19  

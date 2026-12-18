@@ -1,7 +1,7 @@
 # ThreatRAG: Official AI506 Live Demonstration Script
 **Course:** AI506 — Multi-Agent Retrieval-Augmented Generation Systems  
 **Session Duration:** 20–30 Minutes (Presentation: 8–10 min | Live Demo: 7–10 min | Viva: 5–10 min)  
-**Presenters / Group Members:** Asfar Hossain Sitab, Shayma Binte Hamid, Parmita Hossain Simia, Sababa Hoque Saba  
+**Presenters / Group Members:** Asfar Hossain Sitab (`2026-2-74-008`), Sababa Hoque Saba (`2026-2-74-003`), Parmita Hossain Simia (`2026-2-74-007`), Shayma Binte Hamid (`2026-2-74-018`)  
 **Institution:** Department of Computer Science and Engineering, East West University  
 **Live URL:** `http://localhost:8501`  
 

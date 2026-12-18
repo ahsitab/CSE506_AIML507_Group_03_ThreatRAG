@@ -1,7 +1,7 @@
 # ThreatRAG: Technical Viva & Inspection Preparation Guide
 **Course:** AI506 — Multi-Agent Retrieval-Augmented Generation Systems  
 **Context:** MSc Midterm Viva & Project Inspection (20 Marks)  
-**Group Members:** Asfar Hossain Sitab, Shayma Binte Hamid, Parmita Hossain Simia, Sababa Hoque Saba  
+**Group Members:** Asfar Hossain Sitab (`2026-2-74-008`), Sababa Hoque Saba (`2026-2-74-003`), Parmita Hossain Simia (`2026-2-74-007`), Shayma Binte Hamid (`2026-2-74-018`)  
 **Institution:** Department of Computer Science and Engineering, East West University  
 
 ---

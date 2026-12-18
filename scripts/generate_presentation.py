@@ -110,8 +110,8 @@ def create_presentation():
     tf_m = meta_box.text_frame
     tf_m.word_wrap = True
     p_m1 = tf_m.paragraphs[0]
-    p_m1.text = "Group Members: Asfar Hossain Sitab • Shayma Binte Hamid • Parmita Hossain Simia • Sababa Hoque Saba"
-    p_m1.font.size = Pt(13)
+    p_m1.text = "Group Members: Asfar Hossain Sitab (2026-2-74-008) • Sababa Hoque Saba (2026-2-74-003) • Parmita Hossain Simia (2026-2-74-007) • Shayma Binte Hamid (2026-2-74-018)"
+    p_m1.font.size = Pt(12)
     p_m1.font.bold = True
     p_m1.font.color.rgb = COLOR_DARK
 
@@ -309,10 +309,10 @@ def create_presentation():
     slide11 = prs.slides.add_slide(prs.slide_layouts[6])
     add_header(slide11, "Conclusions, Contributions & Verification")
     add_card(slide11, 0.8, 1.6, 5.6, 5.2, "Summary & Member Contributions", [
-        "Asfar Hossain Sitab: Architecture, multi-agent orchestrator, hybrid RAG, LightGBM calibration, FastAPI/Streamlit & experiments.",
-        "Shayma Binte Hamid: Literature review, MAIN-RAG mapping, dataset provenance analysis & IEEE report authoring.",
-        "Parmita Hossain Simia: 50-question AI506 benchmark validation, qualitative case/failure analysis & slides.",
-        "Sababa Hoque Saba: Retrieval/calibration verification, cross-artifact audit, documentation & viva prep.",
+        "Asfar Hossain Sitab (2026-2-74-008): Architecture, multi-agent orchestrator, hybrid RAG, LightGBM calibration, FastAPI/Streamlit & experiments.",
+        "Sababa Hoque Saba (2026-2-74-003): Retrieval/calibration verification, cross-artifact audit, documentation & viva prep.",
+        "Parmita Hossain Simia (2026-2-74-007): 50-question AI506 benchmark validation, qualitative case/failure analysis & slides.",
+        "Shayma Binte Hamid (2026-2-74-018): Literature review, MAIN-RAG mapping, dataset provenance analysis & IEEE report authoring.",
         "Key Finding: Feasible 4-agent defensive prototype with clear quality-latency trade-offs and honest validity limits."
     ])
     add_card(slide11, 6.8, 1.6, 5.7, 5.2, "Project Deliverables & Repository Access", [

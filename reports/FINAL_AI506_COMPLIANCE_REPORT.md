@@ -1,7 +1,7 @@
 # AI506 MSc Midterm Project Specification: Final Compliance Report
 **Course:** AI506 — Multi-Agent Retrieval-Augmented Generation Systems  
 **Project Name:** ThreatRAG: An Adaptive Hybrid Retrieval-Augmented Generation Framework for Explainable Cybersecurity Threat Intelligence and Incident Response  
-**Group Members:** Asfar Hossain Sitab, Shayma Binte Hamid, Parmita Hossain Simia, Sababa Hoque Saba  
+**Group Members:** Asfar Hossain Sitab (2026-2-74-008), Sababa Hoque Saba (2026-2-74-003), Parmita Hossain Simia (2026-2-74-007), Shayma Binte Hamid (2026-2-74-018)  
 **Institution:** Department of Computer Science and Engineering, East West University, Dhaka, Bangladesh  
 **Assessment Total:** 20 Marks (Presentation & Viva: 20–30 Minutes)  
 **Verification Date:** 2026-12-19  
