@@ -2,7 +2,7 @@
 **Course:** AI506 — Multi-Agent Retrieval-Augmented Generation Systems  
 **Project:** ThreatRAG: An Adaptive Hybrid RAG Framework for Explainable Threat Intelligence  
 **Base Paper:** *MAIN-RAG: Multi-Agent Filtering Retrieval-Augmented Generation* (ACL 2025) [1]  
-**Author:** Asfar Hossain Sitab  
+**Group Members:** Asfar Hossain Sitab (`2026-2-74-008`), Sababa Hoque Saba (`2026-2-74-003`), Parmita Hossain Simia (`2026-2-74-009`), Shayma Binte Hamid (`2026-2-74-018`)  
 
 ---
 
