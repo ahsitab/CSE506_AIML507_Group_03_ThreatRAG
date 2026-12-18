@@ -11,10 +11,10 @@
 | :--- | :--- |
 | **Live Web Application (Streamlit Cloud)** | [https://threatraga507.streamlit.app/](https://threatraga507.streamlit.app/) |
 | **GitHub Repository** | [https://github.com/ahsitab/ThreatRAG](https://github.com/ahsitab/ThreatRAG) |
-| **IEEE Technical Report (PDF)** | [reports/ThreatRAG_Report.pdf](reports/ThreatRAG_Report.pdf) |
-| **Final Demonstration Slides (18 Slides, PPTX)** | [presentation/ThreatRAG_Final_Presentation.pptx](presentation/ThreatRAG_Final_Presentation.pptx) |
+| **IEEE Technical Report (PDF)** | [report/Group3_Report.pdf](report/Group3_Report.pdf) ([LaTeX Source](report/source/main.tex)) |
+| **Final Demonstration Slides (PDF & PPTX)** | [slides/Group3_Slides.pdf](slides/Group3_Slides.pdf) \| [slides/Group3_Slides.pptx](slides/Group3_Slides.pptx) |
 | **50-Question Evaluation Benchmark** | [data/evaluation/ai506_test_questions.json](data/evaluation/ai506_test_questions.json) ([CSV](data/evaluation/ai506_test_questions.csv)) |
-| **Sample Demonstration Inputs** | [presentation/DEMO_QUERIES.json](presentation/DEMO_QUERIES.json) |
+| **Sample Demonstration Inputs** | [data/evaluation/demo_queries.json](data/evaluation/demo_queries.json) |
 | **Research & Evaluation Notebook** | [notebooks/ThreatRAG_Research_and_Evaluation.ipynb](notebooks/ThreatRAG_Research_and_Evaluation.ipynb) |
 
 ---
@@ -92,7 +92,7 @@ ThreatRAG/
 ├── app/                     # Streamlit multi-page UI (app/dashboard.py + app/pages/0..8)
 ├── artifacts/               # Prebuilt ChromaDB index, BM25 index, LightGBM classifier, scaler, feature names
 ├── data/
-│   ├── evaluation/          # 50-question AI506 benchmark suite (.json and .csv)
+│   ├── evaluation/          # 50-question AI506 benchmark suite & sample demo queries
 │   ├── manifests/           # SHA-256 dataset provenance manifests
 │   ├── processed/           # 1,074 knowledge chunks, ATT&CK techniques, KEV records, flow samples
 │   ├── raw/                 # Public source JSONs (CISA KEV, historical incidents)
@@ -100,11 +100,16 @@ ThreatRAG/
 ├── evaluation/              # Retrieval, generation, agent, and ablation evaluation modules
 ├── models/                  # Training, Platt/Isotonic calibration, and inference modules
 ├── notebooks/               # ThreatRAG_Research_and_Evaluation.ipynb
-├── presentation/            # Final 18-slide PPTX deck and DEMO_QUERIES.json
 ├── rag/                     # Conventional Single-Agent baseline + hybrid retrieval, reranker, validator, ingestion
-├── reports/                 # ThreatRAG_Report.pdf, baseline comparison CSV, tables/, and figures/
+├── report/
+│   ├── Group3_Report.pdf    # Official IEEE Technical Report (PDF)
+│   └── source/              # LaTeX source (main.tex, references.bib, figures/)
+├── reports/                 # Evaluation CSVs, figures, and benchmark summaries used by the app & API
 ├── research/                # Base paper analysis, mapping, literature review, dataset docs, BibTeX
 ├── scripts/                 # Dataset download, preprocessing, indexing, and benchmark runners
+├── slides/
+│   ├── Group3_Slides.pdf    # 18-slide Final Demonstration Presentation (PDF)
+│   └── Group3_Slides.pptx   # 18-slide Final Demonstration Presentation (PPTX)
 ├── tests/                   # Pytest unit and integration tests
 ├── Dockerfile               # Container build definition
 ├── docker-compose.yml       # FastAPI + Streamlit multi-service compose file
@@ -182,7 +187,7 @@ ENFORCE_HUMAN_APPROVAL=true
 
 ## 7. Sample Inputs & Expected Outputs
 
-Curated test inputs are provided in [presentation/DEMO_QUERIES.json](presentation/DEMO_QUERIES.json).
+Curated test inputs are provided in [data/evaluation/demo_queries.json](data/evaluation/demo_queries.json).
 
 ### Example 1 — Network Flow + Query (`POST /api/threats/identify`)
 **Input:**
@@ -223,7 +228,7 @@ python scripts/run_experiments.py
 ```
 
 ### Summary of Measured Results
-All detailed per-question and per-stream outputs are saved in [reports/ai506_baseline_comparison.csv](reports/ai506_baseline_comparison.csv), [reports/ai506_evaluation_results.md](reports/ai506_evaluation_results.md), [reports/tables/](reports/tables/), and critically analyzed in [reports/ThreatRAG_Report.pdf](reports/ThreatRAG_Report.pdf).
+All detailed per-question and per-stream outputs are saved in [reports/ai506_baseline_comparison.csv](reports/ai506_baseline_comparison.csv), [reports/ai506_evaluation_results.md](reports/ai506_evaluation_results.md), [reports/tables/](reports/tables/), and critically analyzed in [report/Group3_Report.pdf](report/Group3_Report.pdf).
 
 1. **50-Question AI506 Benchmark (`reports/ai506_baseline_comparison.csv`, $N = 50$):**
 
@@ -250,7 +255,7 @@ All detailed per-question and per-stream outputs are saved in [reports/ai506_bas
 4. **5-Case Operational Agent Trace (`reports/tables/agent_performance.csv`):**
    - Mean latency `6.536 s`, mean tokens `3,120`, estimated mean cost `$0.000761` per call across 3 valid incidents, 1 injection input, and 1 insufficient-evidence input.
 
-5. **Documented Limitations (see [reports/ThreatRAG_Report.pdf](reports/ThreatRAG_Report.pdf)):**
+5. **Documented Limitations (see [report/Group3_Report.pdf](report/Group3_Report.pdf)):**
    - Only `6/50` (`12.0%`) multi-agent answers pass the strict `0.70` threshold; `E4` outperforms adaptive `E5` on the 10-query retrieval set.
    - An earlier saved notebook execution reported conflicting LightGBM results compared with the later `classification_results.csv` export, and constant per-question citation fields require independent claim-level entailment auditing.
 
